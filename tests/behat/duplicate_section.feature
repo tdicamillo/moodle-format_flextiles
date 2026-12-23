@@ -7,7 +7,7 @@ Feature: Duplicate a section in format_flextiles
   Background:
     Given the following "courses" exist:
       | fullname | shortname | category | enablecompletion | numsections | format       |
-      | Course 1 | C1        | 0        | 1                | 5           | flexsections |
+      | Course 1 | C1        | 0        | 1                | 5           | flextiles |
     And the following "activities" exist:
       | activity | name                 | intro                       | course | idnumber | section |
       | assign   | Activity sample A0.1 | Test assignment description | C1     | sample11 | 1       |

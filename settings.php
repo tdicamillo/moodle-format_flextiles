@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die;
 use format_flextiles\constants;
 
 if ($ADMIN->fulltree) {
-    $url = new moodle_url('/admin/course/resetindentation.php', ['format' => 'flexsections']);
+    $url = new moodle_url('/admin/course/resetindentation.php', ['format' => 'flextiles']);
     $link = html_writer::link($url, get_string('resetindentation', 'admin'));
     $settings->add(new admin_setting_configcheckbox(
         'format_flextiles/indentation',

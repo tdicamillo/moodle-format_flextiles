@@ -11,7 +11,7 @@ Feature: Testing section restrictions in format_flextiles
       | maxsectiondepth | 4 | format_flextiles |
     And the following "courses" exist:
       | fullname | shortname | format       | numsections | enablecompletion |
-      | Course 1 | C1        | flexsections | 3           | 1                |
+      | Course 1 | C1        | flextiles | 3           | 1                |
     And the following "course enrolments" exist:
       | user     | course | role           |
       | student1 | C1     | student        |
@@ -29,7 +29,7 @@ Feature: Testing section restrictions in format_flextiles
     And I open section "3" edit menu
     And I click on "Add subsection" "link" in the "li#section-3" "css_element"
 
-  Scenario: Restricting section in flexsections format displays this section as not available
+  Scenario: Restricting section in flextiles format displays this section as not available
     And I edit the section "1"
     And I expand all fieldsets
     And I click on "Add restriction..." "button" in the "root" "core_availability > Availability Button Area"
@@ -61,7 +61,7 @@ Feature: Testing section restrictions in format_flextiles
     And I should see "Topic 3" in the "region-main" "region"
     And I should see "Topic 4" in the "region-main" "region"
 
-  Scenario: Restricting and hiding section in flexsections format hides this section from students
+  Scenario: Restricting and hiding section in flextiles format hides this section from students
     And I edit the section "1"
     And I expand all fieldsets
     And I click on "Add restriction..." "button" in the "root" "core_availability > Availability Button Area"
@@ -94,7 +94,7 @@ Feature: Testing section restrictions in format_flextiles
     And I should see "Topic 3" in the "region-main" "region"
     And I should see "Topic 4" in the "region-main" "region"
 
-  Scenario: Restricting section in flexsections format displays this section as not available when subsection also has restriction
+  Scenario: Restricting section in flextiles format displays this section as not available when subsection also has restriction
     # Make first section restricted with an availability message
     And I edit the section "1"
     And I expand all fieldsets

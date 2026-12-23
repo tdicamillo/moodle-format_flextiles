@@ -94,7 +94,7 @@ class restore_format_flextiles_plugin extends restore_format_plugin {
             "SELECT cfo.sectionid, cfo.id, cfo.value
                FROM {course_format_options} cfo
               WHERE cfo.courseid = ?
-                AND cfo.format = 'flexsections'
+                AND cfo.format = 'flextiles'
                 AND cfo.name = 'parent'
                 AND cfo.sectionid != 0",
             [$courseid]
@@ -183,7 +183,7 @@ class restore_format_flextiles_plugin extends restore_format_plugin {
                 $DB->execute(
                     "UPDATE {course_format_options}
                         SET value = ?
-                      WHERE courseid = ? AND format = 'flexsections' AND name = 'parent' AND value = ?",
+                      WHERE courseid = ? AND format = 'flextiles' AND name = 'parent' AND value = ?",
                     [(string)$new, $courseid, (string)$old]
                 );
             }

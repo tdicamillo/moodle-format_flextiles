@@ -46,4 +46,4 @@ $widget = new $outputclass($format);
 echo $renderer->render($widget);
 
 // Include course format js module.
-$PAGE->requires->js('/course/format/flexsections/format.js');
+$PAGE->requires->js('/course/format/flextiles/format.js');

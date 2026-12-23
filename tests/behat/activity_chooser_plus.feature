@@ -10,7 +10,7 @@ Feature: Use the activity chooser to insert activities anywhere in a section in 
       | teacher   | Teacher   | 1         | teacher@example.com |
     And the following "courses" exist:
       | fullname  | shortname | format       |
-      | Course    | C         | flexsections |
+      | Course    | C         | flextiles |
     And the following "course enrolments" exist:
       | user      | course  | role            |
       | teacher   | C       | editingteacher  |

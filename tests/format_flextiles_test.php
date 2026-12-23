@@ -52,7 +52,7 @@ final class format_flextiles_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $numsections = 5;
         $course = $generator->create_course(
-            ['numsections' => $numsections, 'format' => 'flexsections'],
+            ['numsections' => $numsections, 'format' => 'flextiles'],
             ['createsections' => true]
         );
 
@@ -80,7 +80,7 @@ final class format_flextiles_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $numsections = 5;
         $course = $generator->create_course(
-            ['numsections' => $numsections, 'format' => 'flexsections'],
+            ['numsections' => $numsections, 'format' => 'flextiles'],
             ['createsections' => true]
         );
 
@@ -116,7 +116,7 @@ final class format_flextiles_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $numsections = 5;
         $course = $generator->create_course(
-            ['numsections' => $numsections, 'format' => 'flexsections'],
+            ['numsections' => $numsections, 'format' => 'flextiles'],
             ['createsections' => true]
         );
 
@@ -149,7 +149,7 @@ final class format_flextiles_test extends \advanced_testcase {
         $user = $this->getDataGenerator()->create_user();
         $this->setUser($user);
         $course = $this->getDataGenerator()->create_course(
-            ['numsections' => 5, 'format' => 'flexsections'],
+            ['numsections' => 5, 'format' => 'flextiles'],
             ['createsections' => true]
         );
         $section = $DB->get_record('course_sections', ['course' => $course->id, 'section' => 2]);
@@ -186,7 +186,7 @@ final class format_flextiles_test extends \advanced_testcase {
         $this->resetAfterTest();
         $user = $this->getDataGenerator()->create_user();
         $course = $this->getDataGenerator()->create_course(
-            ['numsections' => 5, 'format' => 'flexsections'],
+            ['numsections' => 5, 'format' => 'flextiles'],
             ['createsections' => true]
         );
         $teacherrole = $DB->get_record('role', ['shortname' => 'editingteacher']);
@@ -229,7 +229,7 @@ final class format_flextiles_test extends \advanced_testcase {
 
         $this->setTimezone('UTC');
 
-        $params = ['format' => 'flexsections', 'numsections' => 5, 'startdate' => 1445644800];
+        $params = ['format' => 'flextiles', 'numsections' => 5, 'startdate' => 1445644800];
         $course = $this->getDataGenerator()->create_course($params);
         $category = $DB->get_record('course_categories', ['id' => $course->category]);
 
@@ -264,7 +264,7 @@ final class format_flextiles_test extends \advanced_testcase {
 
         // Generate a course with two sections (0 and 1) and two modules.
         $generator = $this->getDataGenerator();
-        $course1 = $generator->create_course(['format' => 'flexsections']);
+        $course1 = $generator->create_course(['format' => 'flextiles']);
         course_create_sections_if_missing($course1, [0, 1]);
 
         $data = (object)['id' => $course1->id];
@@ -290,7 +290,7 @@ final class format_flextiles_test extends \advanced_testcase {
         $this->resetAfterTest();
 
         $generator = $this->getDataGenerator();
-        $course = $generator->create_course(['format' => 'flexsections']);
+        $course = $generator->create_course(['format' => 'flextiles']);
         course_create_sections_if_missing($course, [0, 1]);
 
         /** @var \format_flextiles $format */
@@ -319,7 +319,7 @@ final class format_flextiles_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $numsections = 5;
         $course = $generator->create_course(
-            ['numsections' => $numsections, 'format' => 'flexsections'],
+            ['numsections' => $numsections, 'format' => 'flextiles'],
             ['createsections' => true]
         );
 
@@ -362,7 +362,7 @@ final class format_flextiles_test extends \advanced_testcase {
 
         $generator = $this->getDataGenerator();
         $course = $generator->create_course(
-            ['numsections' => 3, 'format' => 'flexsections'],
+            ['numsections' => 3, 'format' => 'flextiles'],
             ['createsections' => true]
         );
         $user = $generator->create_user();

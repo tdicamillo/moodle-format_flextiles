@@ -8,7 +8,7 @@ Feature: Testing bulk_actions in format_flextiles
       | category     | 0        |
       | numsections  | 4        |
       | initsections | 1        |
-      | format       | flexsections |
+      | format       | flextiles |
     And the following "activities" exist:
       | activity | name              | intro                       | course | idnumber | section |
       | assign   | Activity sample 1 | Test assignment description | C1     | sample1  | 1       |

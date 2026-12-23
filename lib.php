@@ -623,7 +623,7 @@ class format_flextiles extends core_courseformat\base {
         global $PAGE;
 
         if ($section->section && ($action === 'setmarker' || $action === 'removemarker')) {
-            // Format 'flexsections' allows to set and remove markers in addition to common section actions.
+            // Format 'flextiles' allows to set and remove markers in addition to common section actions.
             require_capability('moodle/course:setcurrentsection', context_course::instance($this->courseid));
             course_set_marker($this->courseid, ($action === 'setmarker') ? $section->section : 0);
             return null;
@@ -1614,7 +1614,7 @@ function format_flextiles_inplace_editable($itemtype, $itemid, $newvalue) {
     if ($itemtype === 'sectionname' || $itemtype === 'sectionnamenl') {
         $section = $DB->get_record_sql(
             'SELECT s.* FROM {course_sections} s JOIN {course} c ON s.course = c.id WHERE s.id = ? AND c.format = ?',
-            [$itemid, 'flexsections'],
+            [$itemid, 'flextiles'],
             MUST_EXIST
         );
         return course_get_format($section->course)->inplace_editable_update_section_name($section, $itemtype, $newvalue);
@@ -1631,7 +1631,7 @@ function format_flextiles_get_fontawesome_icon_map() {
 }
 
 /**
- * If we are on an activity page inside the course in the 'flexsections' format - return the activity
+ * If we are on an activity page inside the course in the 'flextiles' format - return the activity
  *
  * @return cm_info|null
  */
@@ -1640,7 +1640,7 @@ function format_flextiles_add_back_link_to_cm(): ?cm_info {
     if (
         $PAGE->course
             && $PAGE->cm
-            && $PAGE->course->format === 'flexsections' // Only modules in 'flexsections' courses.
+            && $PAGE->course->format === 'flextiles' // Only modules in 'flextiles' courses.
             && course_get_format($PAGE->course)->get_course()->cmbacklink
             && $PAGE->pagelayout === 'incourse' // Only view pages with the incourse layout (not popup, embedded, etc).
             && $PAGE->cm->sectionnum // Do not display in activities in General section.

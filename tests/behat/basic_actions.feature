@@ -1,6 +1,6 @@
 @format @format_flextiles @javascript
-Feature: Using course in flexsections format
-  In order to use flexsections format
+Feature: Using course in flextiles format
+  In order to use flextiles format
   As a teacher and student
   I need to test all basic functionality
 
@@ -14,7 +14,7 @@ Feature: Using course in flexsections format
       | maxsectiondepth | 4 | format_flextiles |
     And the following "courses" exist:
       | fullname | shortname | format       | numsections |
-      | Course 1 | C1        | flexsections | 0           |
+      | Course 1 | C1        | flextiles | 0           |
     And the following "course enrolments" exist:
       | user     | course | role           |
       | student1 | C1     | student        |
@@ -27,14 +27,14 @@ Feature: Using course in flexsections format
     And I turn editing mode on
     And I follow "Add section"
     And I should see "Topic 1"
-    And I add an "Assignment" to section "1" in flexsections using the activity chooser
+    And I add an "Assignment" to section "1" in flextiles using the activity chooser
     And I set the following fields to these values:
       | Assignment name | First module |
       | Description     | Test         |
     And I press "Save and return to course"
     And I open section "1" edit menu
     And I click on "Add subsection" "link" in the "li#section-1" "css_element"
-    And I add an "Forum" to section "2" in flexsections using the activity chooser
+    And I add an "Forum" to section "2" in flextiles using the activity chooser
     And I set the following fields to these values:
       | Forum name  | Second module |
       | Description | Test          |
@@ -43,7 +43,7 @@ Feature: Using course in flexsections format
     And I open section "3" edit menu
     And I click on "Add subsection" "link" in the "li#section-3" "css_element"
 
-  Scenario: Add sections and activities to flexsections format
+  Scenario: Add sections and activities to flextiles format
     Given I should see "First module"
     And I should see "Second module"
     And I log out
@@ -52,7 +52,7 @@ Feature: Using course in flexsections format
     Then I should see "First module"
     And I should see "Second module"
 
-  Scenario: Hiding section in flexsections format
+  Scenario: Hiding section in flextiles format
     When I open section "2" edit menu
     And I click on "Hide section" "link" in the "li#section-2" "css_element"
     # TODO check the page
@@ -64,7 +64,7 @@ Feature: Using course in flexsections format
     And I should see "First module"
     And I should not see "Second module"
 
-  Scenario: Hiding section in flexsections format hides the subsections and activities
+  Scenario: Hiding section in flextiles format hides the subsections and activities
     When I open section "1" edit menu
     And I click on "Hide section" "link" in the "li#section-1" "css_element"
     # TODO check the page
@@ -76,7 +76,7 @@ Feature: Using course in flexsections format
     And I should not see "Topic 2"
     And I should not see "Second module"
 
-  Scenario: Display section as a link in flexsections format
+  Scenario: Display section as a link in flextiles format
     Given the following config values are set as admin:
       | unaddableblocks | | theme_boost|
     Given I add the "Navigation" block if not present
@@ -96,7 +96,7 @@ Feature: Using course in flexsections format
     And I should see "Topic 2" in the "Navigation" "block"
     And I should see "Second module" in the "Navigation" "block"
 
-  Scenario: Display section with subsections as a link in flexsections format
+  Scenario: Display section with subsections as a link in flextiles format
     And I change window size to "large"
     Given the following config values are set as admin:
       | unaddableblocks | | theme_boost|
@@ -125,12 +125,12 @@ Feature: Using course in flexsections format
     When I open section "3" edit menu
     Then I should not see "Merge with parent" in the "li#section-3" "css_element"
 
-  Scenario: Merging empty subsection in flexsections format
+  Scenario: Merging empty subsection in flextiles format
     When I open section "4" edit menu
     And I click on "Merge with parent" "link" in the "li#section-4" "css_element"
     Then I should not see "Topic 4" in the "region-main" "region"
 
-  Scenario: Merging subsection in flexsections format
+  Scenario: Merging subsection in flextiles format
     Given the following config values are set as admin:
       | unaddableblocks | | theme_boost|
     Given I add the "Navigation" block if not present

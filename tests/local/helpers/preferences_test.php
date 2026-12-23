@@ -85,7 +85,7 @@ final class preferences_test extends \advanced_testcase {
         $this->resetAfterTest();
         $generator = $this->getDataGenerator();
         $course = $generator->create_course(
-            ['numsections' => 200, 'format' => 'flexsections'],
+            ['numsections' => 200, 'format' => 'flextiles'],
             ['createsections' => true]
         );
         $user = $generator->create_and_enrol($course, 'student');
@@ -112,7 +112,7 @@ final class preferences_test extends \advanced_testcase {
     public function test_add_section_preference_ids(): void {
         $this->resetAfterTest();
         $course = $this->getDataGenerator()->create_course(
-            ['numsections' => 200, 'format' => 'flexsections'],
+            ['numsections' => 200, 'format' => 'flextiles'],
             ['createsections' => true]
         );
         $user = $this->getDataGenerator()->create_and_enrol($course);
@@ -138,7 +138,7 @@ final class preferences_test extends \advanced_testcase {
     public function test_add_section_preference_ids_long(): void {
         $this->resetAfterTest();
         $course = $this->getDataGenerator()->create_course(
-            ['numsections' => 500, 'format' => 'flexsections'],
+            ['numsections' => 500, 'format' => 'flextiles'],
             ['createsections' => true]
         );
         $user = $this->getDataGenerator()->create_and_enrol($course);
@@ -165,7 +165,7 @@ final class preferences_test extends \advanced_testcase {
         // Create initial data.
         $generator = $this->getDataGenerator();
         $course = $generator->create_course(
-            ['numsections' => 200, 'format' => 'flexsections'],
+            ['numsections' => 200, 'format' => 'flextiles'],
             ['createsections' => true]
         );
         $user = $generator->create_and_enrol($course);

@@ -44,7 +44,7 @@ final class backup_restore_test extends \advanced_testcase {
      * Test that partial course import does not create orphan sections.
      *
      * Regression test for https://github.com/marinaglancy/moodle-format_flextiles/issues/17
-     * When importing a flexsections course and excluding a subsection, the excluded subsection
+     * When importing a flextiles course and excluding a subsection, the excluded subsection
      * should not appear as a new top-level "Topic N" section in the target course.
      */
     public function test_partial_import_no_orphan_sections(): void {
@@ -54,9 +54,9 @@ final class backup_restore_test extends \advanced_testcase {
 
         $generator = $this->getDataGenerator();
 
-        // Create source course with flexsections format: section 1 with subsections.
+        // Create source course with flextiles format: section 1 with subsections.
         $course1 = $generator->create_course(
-            ['numsections' => 1, 'format' => 'flexsections', 'shortname' => 'source'],
+            ['numsections' => 1, 'format' => 'flextiles', 'shortname' => 'source'],
             ['createsections' => true]
         );
         /** @var \format_flextiles $format */
@@ -95,7 +95,7 @@ final class backup_restore_test extends \advanced_testcase {
 
         // Create empty target course.
         $course2 = $generator->create_course(
-            ['numsections' => 0, 'format' => 'flexsections', 'shortname' => 'target'],
+            ['numsections' => 0, 'format' => 'flextiles', 'shortname' => 'target'],
             ['createsections' => true]
         );
 
@@ -172,7 +172,7 @@ final class backup_restore_test extends \advanced_testcase {
 
         // Create source course: Chapter 1 with subsections C1.1, C1.2, C1.3.
         $course1 = $generator->create_course(
-            ['numsections' => 1, 'format' => 'flexsections', 'shortname' => 'source'],
+            ['numsections' => 1, 'format' => 'flextiles', 'shortname' => 'source'],
             ['createsections' => true]
         );
         /** @var \format_flextiles $format */
@@ -234,7 +234,7 @@ final class backup_restore_test extends \advanced_testcase {
 
         // Create empty target course.
         $course2 = $generator->create_course(
-            ['numsections' => 0, 'format' => 'flexsections', 'shortname' => 'target'],
+            ['numsections' => 0, 'format' => 'flextiles', 'shortname' => 'target'],
             ['createsections' => true]
         );
 

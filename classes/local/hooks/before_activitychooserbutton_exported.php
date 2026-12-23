@@ -34,7 +34,7 @@ class before_activitychooserbutton_exported {
         $section = $hook->get_section();
         $format = course_get_format($section->course);
 
-        if ($format->get_format() !== 'flexsections') {
+        if ($format->get_format() !== 'flextiles') {
             return;
         }
 

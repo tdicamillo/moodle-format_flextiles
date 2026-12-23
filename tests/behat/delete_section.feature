@@ -1,5 +1,5 @@
 @format @format_flextiles @javascript
-Feature: Deleting sections in flexsections format
+Feature: Deleting sections in flextiles format
   In order to organise the content in the course
   As a teacher
   I need to be able to delete sections
@@ -10,7 +10,7 @@ Feature: Deleting sections in flexsections format
       | teacher1 | Terry | Teacher | teacher1@example.com |
     And the following "courses" exist:
       | fullname | shortname | format       | numsections |
-      | Course 1 | C1        | flexsections | 0           |
+      | Course 1 | C1        | flextiles | 0           |
     And the following "course enrolments" exist:
       | user | course | role |
       | teacher1 | C1 | editingteacher |
@@ -20,42 +20,42 @@ Feature: Deleting sections in flexsections format
     And I turn editing mode on
     And I follow "Add section"
     And I should see "Topic 1"
-    And I add an "Assignment" to section "1" in flexsections using the activity chooser
+    And I add an "Assignment" to section "1" in flextiles using the activity chooser
     And I set the following fields to these values:
       | Assignment name | First module |
       | Description | Test |
     And I press "Save and return to course"
     And I open section "1" edit menu
     And I click on "Add subsection" "link" in the "li#section-1" "css_element"
-    And I add an "Forum" to section "2" in flexsections using the activity chooser
+    And I add an "Forum" to section "2" in flextiles using the activity chooser
     And I set the following fields to these values:
       | Forum name | Second module |
       | Description | Test |
     And I press "Save and return to course"
     And I open section "1" edit menu
     And I click on "Add subsection" "link" in the "li#section-1" "css_element"
-    And I add an "Forum" to section "3" in flexsections using the activity chooser
+    And I add an "Forum" to section "3" in flextiles using the activity chooser
     And I set the following fields to these values:
       | Forum name | Third module |
       | Description | Test |
     And I press "Save and return to course"
     And I click on "Add section" "link" in the "li#section-1" "css_element"
     And I click on "Add section" "link" in the "li#section-4" "css_element"
-    And I add an "Forum" to section "5" in flexsections using the activity chooser
+    And I add an "Forum" to section "5" in flextiles using the activity chooser
     And I set the following fields to these values:
       | Forum name | Fourth module |
       | Description | Test |
     And I press "Save and return to course"
     And I should see "Topic 5"
 
-  Scenario: Deleting the empty section in flexsections format
+  Scenario: Deleting the empty section in flextiles format
     When I open section "4" edit menu
     And I click on "Delete section" "link" in the "li#section-4" "css_element"
     Then I should not see "Topic 5" in the "region-main" "region"
     And I should see "Topic 4" in the "region-main" "region"
     And I should see "Fourth module" in the "region-main" "region"
 
-  Scenario: Deleting the last section in flexsections format
+  Scenario: Deleting the last section in flextiles format
     When I open section "5" edit menu
     And I click on "Delete section" "link" in the "li#section-5" "css_element"
     And I click on "Yes" "button" in the "Confirm" "dialogue"
@@ -63,7 +63,7 @@ Feature: Deleting sections in flexsections format
     And I should see "Topic 4" in the "region-main" "region"
     And I should not see "Fourth module" in the "region-main" "region"
 
-  Scenario: Deleting the subsection in flexsections format
+  Scenario: Deleting the subsection in flextiles format
     When I open section "2" edit menu
     And I click on "Delete section" "link" in the "li#section-2" "css_element"
     And I click on "Yes" "button" in the "Confirm" "dialogue"
@@ -72,7 +72,7 @@ Feature: Deleting sections in flexsections format
     And I should not see "Second module" in the "region-main" "region"
     And I should see "Fourth module" in the "region-main" "region"
 
-  Scenario: Deleting the section with subsections in flexsections format
+  Scenario: Deleting the section with subsections in flextiles format
     When I open section "1" edit menu
     When I click on "Delete section" "link" in the "li#section-1" "css_element"
     And I click on "Yes" "button" in the "Confirm" "dialogue"

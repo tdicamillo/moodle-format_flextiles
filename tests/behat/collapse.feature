@@ -1,10 +1,10 @@
 @format @format_flextiles @javascript
-Feature: Collapsing and expanding sections in flexsections format
+Feature: Collapsing and expanding sections in flextiles format
 
   Background:
     Given the following "courses" exist:
       | fullname | shortname | format       | numsections |
-      | Course 1 | C1        | flexsections | 0           |
+      | Course 1 | C1        | flextiles | 0           |
     And the following "users" exist:
       | username | firstname | lastname | email               |
       | student  | Sam       | Student  | student@example.com |
@@ -37,7 +37,7 @@ Feature: Collapsing and expanding sections in flexsections format
       | page     | C1     | p3       | Page in t300 section    | 10      |
       | page     | C1     | p4       | Page in t310 section    | 11      |
 
-  Scenario: Collapse and expand all sections in flexsections format
+  Scenario: Collapse and expand all sections in flextiles format
     When I log in as "student"
     And I am on "Course 1" course homepage
     Then I should see "t110" in the "region-main" "region"
@@ -54,7 +54,7 @@ Feature: Collapsing and expanding sections in flexsections format
     And I should see "t111" in the "region-main" "region"
     And I should see "t210" in the "region-main" "region"
 
-  Scenario: Collapse and expand all sections in subsection in flexsections format
+  Scenario: Collapse and expand all sections in subsection in flextiles format
     When I log in as "student"
     And I am on "Course 1" course homepage
     And I click on "t300" "link" in the "region-main" "region"
@@ -67,7 +67,7 @@ Feature: Collapsing and expanding sections in flexsections format
     And I should see "t310" in the "region-main" "region"
     And I should see "t311" in the "region-main" "region"
 
-  Scenario: Expanding and collapsing sections with accordion in flexsections format
+  Scenario: Expanding and collapsing sections with accordion in flextiles format
     When I log in as "teacher"
     When I am on "Course 1" course homepage
     And I follow "Settings"
@@ -103,7 +103,7 @@ Feature: Collapsing and expanding sections in flexsections format
     And I should not see "t110" in the "region-main" "region"
     And I should not see "t210" in the "region-main" "region"
 
-  Scenario: Expanding and collapsing sections with accordion and expandable General section in flexsections format
+  Scenario: Expanding and collapsing sections with accordion and expandable General section in flextiles format
     When I log in as "admin"
     And I am on "Course 1" course homepage
     And I navigate to "Settings" in current page administration

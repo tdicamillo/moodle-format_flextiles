@@ -33,7 +33,7 @@ class before_footer_html_generation {
      */
     public static function callback(\core\hook\output\before_footer_html_generation $hook): void {
         global $OUTPUT, $CFG;
-        require_once($CFG->dirroot . '/course/format/flexsections/lib.php');
+        require_once($CFG->dirroot . '/course/format/flextiles/lib.php');
 
         if (during_initial_install() || isset($CFG->upgraderunning)) {
             // Do nothing during installation or upgrade.

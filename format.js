@@ -11,7 +11,7 @@ M.course.format = M.course.format || {};
  * Get sections config for this format.
  *
  * The section structure is:
- * <ul class="flexsections">
+ * <ul class="flextiles">
  *  <li class="section">...</li>
  *  <li class="section">...</li>
  *   ...
@@ -22,7 +22,7 @@ M.course.format = M.course.format || {};
 M.course.format.get_config = function() {
     return {
         container_node: 'ul',
-        container_class: 'flexsections',
+        container_class: 'flextiles',
         section_node: 'li',
         section_class: 'section'
     };

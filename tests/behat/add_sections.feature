@@ -1,10 +1,10 @@
 @format @format_flextiles @javascript
-Feature: Adding sections in flexsections format
+Feature: Adding sections in flextiles format
 
   Background:
     Given the following "courses" exist:
       | fullname | shortname | format       | numsections |
-      | Course 1 | C1        | flexsections | 0           |
+      | Course 1 | C1        | flextiles | 0           |
     And the following "users" exist:
       | username | firstname | lastname | email               |
       | student  | Sam       | Student  | student@example.com |

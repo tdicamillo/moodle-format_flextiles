@@ -1,5 +1,5 @@
 @format @format_flextiles @javascript
-Feature: Sections can be edited and deleted in flexsections format
+Feature: Sections can be edited and deleted in flextiles format
   In order to rearrange my course contents
   As a teacher
   I need to edit and Delete sections
@@ -10,7 +10,7 @@ Feature: Sections can be edited and deleted in flexsections format
       | teacher1 | Teacher   | 1        | teacher1@example.com |
     And the following "courses" exist:
       | fullname | shortname | format | coursedisplay | numsections |
-      | Course 1 | C1        | flexsections | 0             | 5           |
+      | Course 1 | C1        | flextiles | 0             | 5           |
     And the following "activities" exist:
       | activity | name                 | intro                       | course | idnumber | section |
       | assign   | Test assignment name | Test assignment description | C1     | assign1  | 0       |
@@ -23,22 +23,22 @@ Feature: Sections can be edited and deleted in flexsections format
     And I log in as "teacher1"
     And I am on "Course 1" course homepage with editing mode on
 
-  Scenario: View the default name of the second section in flexsections format
+  Scenario: View the default name of the second section in flextiles format
     When I edit the section "2"
     And the field "Section name" matches expression "/^$/"
 
-  Scenario: Edit section summary in flexsections format
+  Scenario: Edit section summary in flextiles format
     When I edit the section "2" and I fill the form with:
       | Description | Welcome to section 2 |
     Then I should see "Welcome to section 2" in the "Topic 2" "section"
 
-  Scenario: Edit section default name in flexsections format
+  Scenario: Edit section default name in flextiles format
     When I edit the section "2" and I fill the form with:
       | Section name | This is the second topic |
     Then I should see "This is the second topic" in the "This is the second topic" "section"
     And I should not see "Topic 2" in the "region-main" "region"
 
-  Scenario: Inline edit section name in flexsections format
+  Scenario: Inline edit section name in flextiles format
     When I set the field "Edit section name" in the "Topic 1" "section" to "Midterm evaluation"
     Then I should not see "Topic 1" in the "region-main" "region"
     And "New name for section" "field" should not exist
@@ -47,14 +47,14 @@ Feature: Sections can be edited and deleted in flexsections format
     And I should not see "Topic 1" in the "region-main" "region"
     And I should see "Midterm evaluation" in the "Midterm evaluation" "section"
 
-  Scenario: Deleting the last section in flexsections format
+  Scenario: Deleting the last section in flextiles format
     When I delete section "5"
     Then I should see "Are you sure you want to delete this section? All activities and subsections will also be deleted"
     And I click on "Yes" "button" in the "Confirm" "dialogue"
     And I should not see "Topic 5" in the "region-main" "region"
     And I should see "Topic 4" in the "region-main" "region"
 
-  Scenario: Deleting the middle section in flexsections format
+  Scenario: Deleting the middle section in flextiles format
     When I delete section "4"
     And I click on "Yes" "button" in the "Confirm" "dialogue"
     Then I should not see "Topic 5" in the "region-main" "region"
@@ -62,7 +62,7 @@ Feature: Sections can be edited and deleted in flexsections format
     And I should see "Test choice name" in the "Topic 4" "section"
     And I should see "Topic 4" in the "region-main" "region"
 
-  Scenario: Adding sections at the end of a flexsections format
+  Scenario: Adding sections at the end of a flextiles format
     When I click on "Add section" "link" in the "Topic 5" "section"
     Then I should see "Topic 6" in the "Topic 6" "section"
     And I should see "Test choice name" in the "Topic 5" "section"

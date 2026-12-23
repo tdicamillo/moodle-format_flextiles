@@ -1,13 +1,13 @@
 @format @format_flextiles @javascript
-Feature: Moving sections in a course in flexsections format
+Feature: Moving sections in a course in flextiles format
 
-  Scenario: Move sections in flexsections format
+  Scenario: Move sections in flextiles format
     Given the following "users" exist:
       | username | firstname | lastname | email                |
       | teacher1 | Teacher   | 1        | teacher1@example.com |
     And the following "courses" exist:
       | fullname | shortname | format       | coursedisplay | numsections |
-      | Course 1 | C1        | flexsections | 0             | 4           |
+      | Course 1 | C1        | flextiles | 0             | 4           |
     And the following "course enrolments" exist:
       | user     | course | role           |
       | teacher1 | C1     | editingteacher |

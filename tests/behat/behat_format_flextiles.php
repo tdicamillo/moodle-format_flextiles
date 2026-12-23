@@ -34,12 +34,12 @@ class behat_format_flextiles extends behat_base {
      * not by plugin name. Use the standard behat_course::i_add_to_course_section step instead unless the
      * plugin create extra entries into the activity chooser (like LTI).
      *
-     * @Given I add a :activityname to section :sectionnum in flexsections using the activity chooser
-     * @Given I add an :activityname to section :sectionnum in flexsections using the activity chooser
+     * @Given I add a :activityname to section :sectionnum in flextiles using the activity chooser
+     * @Given I add an :activityname to section :sectionnum in flextiles using the activity chooser
      * @param string $activityname
      * @param int $sectionnum
      */
-    public function i_add_to_section_in_flexsections_using_the_activity_chooser($activityname, $sectionnum) {
+    public function i_add_to_section_in_flextiles_using_the_activity_chooser($activityname, $sectionnum) {
         global $CFG;
 
         $this->require_javascript('Please use the \'the following "activity" exists:\' data generator instead.');

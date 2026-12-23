@@ -1,10 +1,10 @@
 @format @format_flextiles @javascript
-Feature: Return to section from activity in format flexsections
+Feature: Return to section from activity in format flextiles
 
   Background:
     Given the following "courses" exist:
       | fullname | shortname | format       | numsections |
-      | Course 1 | C1        | flexsections | 0           |
+      | Course 1 | C1        | flextiles | 0           |
     And the following "users" exist:
       | username | firstname | lastname | email               |
       | student  | Sam       | Student  | student@example.com |
@@ -37,13 +37,13 @@ Feature: Return to section from activity in format flexsections
       | page     | C1     | p3       | Page in t300 section    | 10      |
       | page     | C1     | p4       | Page in t310 section    | 11      |
 
-  Scenario: Return to section from activity in format flexsections (default to no link)
+  Scenario: Return to section from activity in format flextiles (default to no link)
     When I log in as "student"
     And I am on "Course 1" course homepage
     And I follow "Page in first section"
     Then I should not see "Back to '"
 
-  Scenario: Return to section from activity in format flexsections (with a link)
+  Scenario: Return to section from activity in format flextiles (with a link)
     When I log in as "teacher"
     When I am on "Course 1" course homepage
     And I follow "Settings"

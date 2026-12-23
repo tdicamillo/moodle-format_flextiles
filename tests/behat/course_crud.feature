@@ -1,6 +1,6 @@
 @format @format_flextiles @javascript
-Feature: Creating, updating and deleting courses in flexsections format
-  In order to use flexsections format
+Feature: Creating, updating and deleting courses in flextiles format
+  In order to use flextiles format
   As a teacher
   I need to test all basic funtionality
 
@@ -16,7 +16,7 @@ Feature: Creating, updating and deleting courses in flexsections format
       | user     | role    | contextlevel | reference |
       | manager1 | manager | Category     | CAT1      |
 
-  Scenario: Creating course in flexsections format when default format is topics
+  Scenario: Creating course in flextiles format when default format is topics
     Given the site is running Moodle version 5.1.99 or lower
     When I log in as "manager1"
     And I am on site homepage
@@ -33,7 +33,7 @@ Feature: Creating, updating and deleting courses in flexsections format
     And I should see "Topic 5"
     And I should not see "Topic 6"
 
-  Scenario: Creating course in flexsections format when default format is topics in 5.2+
+  Scenario: Creating course in flextiles format when default format is topics in 5.2+
     Given the site is running Moodle version 5.2 or higher
     When I log in as "manager1"
     And I am on site homepage
@@ -50,10 +50,10 @@ Feature: Creating, updating and deleting courses in flexsections format
     And I should see "Topic 5"
     And I should not see "Topic 6"
 
-  Scenario: Creating course in flexsections format when default format is flexsections
+  Scenario: Creating course in flextiles format when default format is flextiles
     Given the site is running Moodle version 5.1.99 or lower
     Given the following config values are set as admin:
-      | format | flexsections | moodlecourse |
+      | format | flextiles | moodlecourse |
     When I log in as "manager1"
     And I am on site homepage
     When I press "Add a new course"
@@ -68,10 +68,10 @@ Feature: Creating, updating and deleting courses in flexsections format
     And I should see "Topic 5"
     And I should not see "Topic 6"
 
-  Scenario: Creating course in flexsections format when default format is flexsections in 5.2+
+  Scenario: Creating course in flextiles format when default format is flextiles in 5.2+
     Given the site is running Moodle version 5.2 or higher
     Given the following config values are set as admin:
-      | format | flexsections | moodlecourse |
+      | format | flextiles | moodlecourse |
     When I log in as "manager1"
     And I am on site homepage
     When I press "Create course"
@@ -86,7 +86,7 @@ Feature: Creating, updating and deleting courses in flexsections format
     And I should see "Topic 5"
     And I should not see "Topic 6"
 
-  Scenario: Changing course format from topics to flexsections
+  Scenario: Changing course format from topics to flextiles
     Given the following "courses" exist:
       | fullname | shortname | format | numsections |
       | Course 1 | C1        | topics | 3           |
@@ -103,10 +103,10 @@ Feature: Creating, updating and deleting courses in flexsections format
     And I should see "Topic 3"
     And I should not see "Topic 4"
 
-  Scenario: Deleting course in flexsections format
+  Scenario: Deleting course in flextiles format
     And the following "courses" exist:
       | fullname | shortname | format       | numsections |
-      | Course 1 | C1        | flexsections | 0           |
+      | Course 1 | C1        | flextiles | 0           |
     And the following "activities" exist:
       | activity | name              | intro                       | course | idnumber | section | completion |
       | assign   | Activity sample 1 | Test assignment description | C1     | sample1  | 1       | 1          |
