@@ -18,7 +18,7 @@ import Mutations from 'core_courseformat/local/courseeditor/mutations';
 /**
  * Mutations
  *
- * @module     format_flexsections/local/courseeditor/mutations
+ * @module     format_flextiles/local/courseeditor/mutations
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

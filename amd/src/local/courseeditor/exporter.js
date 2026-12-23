@@ -18,7 +18,7 @@ import Exporter from "core_courseformat/local/courseeditor/exporter";
 /**
  * Overriding default course format exporter
  *
- * @module     format_flexsections/local/courseeditor/exporter
+ * @module     format_flextiles/local/courseeditor/exporter
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

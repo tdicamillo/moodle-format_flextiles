@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_flexsections/local/content/movesection
+    @template format_flextiles/local/content/movesection
 
     Displays the target for section moving.
 
@@ -56,7 +56,7 @@
 <p data-for="sectionname">{{#str}} movefull, moodle, {{sectiontitle}} {{/str}}:</p>
 <ul class="collapse-list unlist" id="destination-selector" role="tree">
     {{#sections}}
-        {{> format_flexsections/local/content/movesection_one }}
+        {{> format_flextiles/local/content/movesection_one }}
     {{/sections}}
     {{^singlesectionmode}}
         <li>
@@ -68,7 +68,7 @@
                data-parentid="0"
                data-after="{{lastchildid}}"
             >
-                {{#str}} movesectiontotheend, format_flexsections {{/str}}
+                {{#str}} movesectiontotheend, format_flextiles {{/str}}
             </a>
         </li>
     {{/singlesectionmode}}

@@ -1,5 +1,5 @@
-@format @format_flexsections @javascript
-Feature: Testing delegated sections in format_flexsections
+@format @format_flextiles @javascript
+Feature: Testing delegated sections in format_flextiles
 
   Background:
     Given the following "course" exists:

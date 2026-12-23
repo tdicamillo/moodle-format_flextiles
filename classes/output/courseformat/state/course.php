@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\output\courseformat\state;
+namespace format_flextiles\output\courseformat\state;
 
 /**
  * Contains the ajax update course structure.
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course extends \core_courseformat\output\local\state\course {
-    /** @var \format_flexsections the course format class */
+    /** @var \format_flextiles the course format class */
     protected $format;
 
     /**

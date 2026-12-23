@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\output\courseformat\content\section;
+namespace format_flextiles\output\courseformat\content\section;
 
 /**
  * Contains the section header output class.
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -31,8 +31,8 @@ class header extends \core_courseformat\output\local\content\section\header {
      * @return string
      */
     public function get_template_name(\renderer_base $renderer): string {
-        // Mdlcode uses: template 'format_flexsections/local/content/section/header'.
-        return 'format_flexsections/local/content/section/header';
+        // Mdlcode uses: template 'format_flextiles/local/content/section/header'.
+        return 'format_flextiles/local/content/section/header';
     }
 
     /**
@@ -48,7 +48,7 @@ class header extends \core_courseformat\output\local\content\section\header {
         $data->hidetitle = false;
         $course = $this->format->get_course();
 
-        if ($this->section->collapsed == FORMAT_FLEXSECTIONS_COLLAPSED) {
+        if ($this->section->collapsed == format_flextiles_COLLAPSED) {
             // Do not display the collapse/expand caret for sections that are meant to be shown on a separate page.
             $data->headerdisplaymultipage = true;
             if ($this->format->get_viewed_section() != $this->section->section) {
@@ -79,12 +79,12 @@ class header extends \core_courseformat\output\local\content\section\header {
      * @return bool
      */
     protected function title_needs_indenting(): bool {
-        $hassections = [FORMAT_FLEXSECTIONS_COLLAPSED => false, FORMAT_FLEXSECTIONS_EXPANDED => 0];
+        $hassections = [format_flextiles_COLLAPSED => false, format_flextiles_EXPANDED => 0];
         foreach ($this->format->get_modinfo()->get_section_info_all() as $section) {
             if ($section->section && $section->parent == $this->section->parent && $this->format->is_section_visible($section)) {
                 $hassections[$section->collapsed] = true;
             }
         }
-        return $hassections[FORMAT_FLEXSECTIONS_EXPANDED] && $hassections[FORMAT_FLEXSECTIONS_COLLAPSED];
+        return $hassections[format_flextiles_EXPANDED] && $hassections[format_flextiles_COLLAPSED];
     }
 }

@@ -17,12 +17,12 @@
 /**
  * Data generator class
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @category   test
  * @copyright  2023 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class format_flexsections_generator extends component_generator_base {
+class format_flextiles_generator extends component_generator_base {
     /**
      * Create a new course section.
      *
@@ -50,7 +50,7 @@ class format_flexsections_generator extends component_generator_base {
                 ['course' => $courseid, 'name' => $parentname],
                 MUST_EXIST
             );
-            /** @var format_flexsections $format */
+            /** @var format_flextiles $format */
             $format = course_get_format($courseid);
             $format->move_section($section->section, $parentsection);
         }

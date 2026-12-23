@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_flexsections/local/courseindex/drawer
+    @template format_flextiles/local/courseindex/drawer
 
     Overrides template core_courseformat/local/courseindex/drawer
 
@@ -29,11 +29,11 @@
 }}
 <nav id="courseindex" class="courseindex">
     <div id="courseindex-content">
-        {{> format_flexsections/local/courseindex/placeholders }}
+        {{> format_flextiles/local/courseindex/placeholders }}
     </div>
 </nav>
 {{#js}}
-require(['format_flexsections/local/courseindex/drawer'], function(component) {
+require(['format_flextiles/local/courseindex/drawer'], function(component) {
     component.init('courseindex');
 });
 {{/js}}

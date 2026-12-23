@@ -17,7 +17,7 @@
 /**
  * Hook callbacks for Flexible sections format
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  2024 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,13 +28,13 @@ $callbacks = [
 
     [
         'hook' => core\hook\output\before_footer_html_generation::class,
-        'callback' => 'format_flexsections\local\hooks\output\before_footer_html_generation::callback',
+        'callback' => 'format_flextiles\local\hooks\output\before_footer_html_generation::callback',
         'priority' => 0,
     ],
 
     [
         'hook' => core_course\hook\before_activitychooserbutton_exported::class,
-        'callback' => 'format_flexsections\local\hooks\before_activitychooserbutton_exported::callback',
+        'callback' => 'format_flextiles\local\hooks\before_activitychooserbutton_exported::callback',
         'priority' => -100,
     ],
 ];

@@ -18,7 +18,7 @@ import Section from 'core_courseformat/local/content/section';
 /**
  * Course section format component.
  *
- * @module     format_flexsections/local/content/section
+ * @module     format_flextiles/local/content/section
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

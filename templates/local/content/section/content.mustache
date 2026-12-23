@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_flexsections/local/content/section/content
+    @template format_flextiles/local/content/section/content
 
     The internal content of a section.
 
@@ -90,10 +90,10 @@
 {{/testingonly-make-mustache-lint-happy}}
 
 {{#singleheader}}
-{{> format_flexsections/local/content/section/header }}
+{{> format_flextiles/local/content/section/header }}
 {{/singleheader}}
 {{#header}}
-{{> format_flexsections/local/content/section/header }}
+{{> format_flextiles/local/content/section/header }}
 {{/header}}
 {{#restrictionlock}}
     <div class="align-self-center ms-2">
@@ -164,10 +164,10 @@
 {{^showaslink}}
 <ul class="flexsections-level-{{level}}" data-for="course_subsectionlist" data-parent="{{id}}">
     {{#insertsubsection}}
-        {{> format_flexsections/local/content/addsection}}
+        {{> format_flextiles/local/content/addsection}}
     {{/insertsubsection}}
     {{#subsections}}
-        {{> format_flexsections/local/content/section }}
+        {{> format_flextiles/local/content/section }}
     {{/subsections}}
 </ul>
 {{/showaslink}}

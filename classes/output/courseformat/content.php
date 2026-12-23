@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\output\courseformat;
+namespace format_flextiles\output\courseformat;
 
 use core_courseformat\external\get_state;
 use course_modinfo;
@@ -23,12 +23,12 @@ use stdClass;
 /**
  * Render a course content.
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class content extends \core_courseformat\output\local\content {
-    /** @var \format_flexsections the course format class */
+    /** @var \format_flextiles the course format class */
     protected $format;
 
     /** @var bool Flexsections format has add section. */
@@ -41,8 +41,8 @@ class content extends \core_courseformat\output\local\content {
      * @return string
      */
     public function get_template_name(\renderer_base $renderer): string {
-        // Mdlcode uses: template 'format_flexsections/local/content'.
-        return 'format_flexsections/local/content';
+        // Mdlcode uses: template 'format_flextiles/local/content'.
+        return 'format_flextiles/local/content';
     }
 
     /**

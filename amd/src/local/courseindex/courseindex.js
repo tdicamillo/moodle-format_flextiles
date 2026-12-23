@@ -15,12 +15,12 @@
 
 import {getCurrentCourseEditor} from 'core_courseformat/courseeditor';
 import BaseCourseindex from 'core_courseformat/local/courseindex/courseindex';
-import Exporter from "format_flexsections/local/courseeditor/exporter";
+import Exporter from "format_flextiles/local/courseeditor/exporter";
 
 /**
  * Course index main component.
  *
- * @module     format_flexsections/local/courseindex/courseindex
+ * @module     format_flextiles/local/courseindex/courseindex
  * @copyright  2022 Marina Glancu
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -52,7 +52,7 @@ export default class Component extends BaseCourseindex {
     create(descriptor) {
         super.create(descriptor);
         // Optional component name for debugging.
-        this.name = 'course_format_flexsections_courseindex';
+        this.name = 'course_format_flextiles_courseindex';
         this.selectors.COURSE_SUBSECTIONLIST = `[data-for='subsectionlist']`;
     }
 
@@ -167,7 +167,7 @@ export default class Component extends BaseCourseindex {
         const exporter = this.reactive.getExporter();
         const data = exporter.section(state, element);
         // Create the new content.
-        const newcomponent = await this.renderComponent(sectionItem, 'format_flexsections/local/courseindex/section', data);
+        const newcomponent = await this.renderComponent(sectionItem, 'format_flextiles/local/courseindex/section', data);
         // Replace the fake node with the real content.
         const newelement = newcomponent.getElement();
         this.sections[element.id] = newelement;

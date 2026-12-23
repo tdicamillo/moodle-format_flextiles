@@ -15,16 +15,16 @@
 
 import Component from 'core_courseformat/local/content';
 import {getCurrentCourseEditor} from 'core_courseformat/courseeditor';
-import Section from 'format_flexsections/local/content/section';
+import Section from 'format_flextiles/local/content/section';
 import CmItem from 'core_courseformat/local/content/section/cmitem';
-import Mutations from "format_flexsections/local/courseeditor/mutations";
-import FlexsectionsActions from 'format_flexsections/local/content/actions';
-import Exporter from "format_flexsections/local/courseeditor/exporter";
+import Mutations from "format_flextiles/local/courseeditor/mutations";
+import FlexsectionsActions from 'format_flextiles/local/content/actions';
+import Exporter from "format_flextiles/local/courseeditor/exporter";
 
 /**
  * Course format component
  *
- * @module     format_flexsections/local/content
+ * @module     format_flextiles/local/content
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -68,7 +68,7 @@ export default class FlexsectionComponent extends Component {
     create(descriptor) {
         super.create(descriptor);
         // Optional component name for debugging.
-        this.name = 'course_format_flexsections';
+        this.name = 'course_format_flextiles';
         this.selectors.COURSE_SUBSECTIONLIST = `[data-for='course_subsectionlist']`;
     }
 

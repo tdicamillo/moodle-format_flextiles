@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_flexsections/local/content/movesection_one
+    @template format_flextiles/local/content/movesection_one
 
     Displays the target for section moving.
 
@@ -46,7 +46,7 @@
                data-parents="{{parents}}"
                data-after="{{aftersectionid}}"
             >
-                {{#str}} movebeforesection, format_flexsections, {{{title}}} {{/str}}
+                {{#str}} movebeforesection, format_flextiles, {{{title}}} {{/str}}
             </a>
         </li>
     {{/singlesection}}
@@ -79,7 +79,7 @@
         <ul class="unlist">
             {{#haschildren}}
                 {{#children}}
-                        {{> format_flexsections/local/content/movesection_one }}
+                        {{> format_flextiles/local/content/movesection_one }}
                 {{/children}}
             {{/haschildren}}
             <li>
@@ -93,10 +93,10 @@
                    data-after="{{lastchildid}}"
                 >
                     {{#haschildren}}
-                        {{#str}} moveendofsection, format_flexsections, {{{title}}} {{/str}}
+                        {{#str}} moveendofsection, format_flextiles, {{{title}}} {{/str}}
                     {{/haschildren}}
                     {{^haschildren}}
-                        {{#str}} moveassubsection, format_flexsections, {{{title}}} {{/str}}
+                        {{#str}} moveassubsection, format_flextiles, {{{title}}} {{/str}}
                     {{/haschildren}}
                 </a>
             </li>

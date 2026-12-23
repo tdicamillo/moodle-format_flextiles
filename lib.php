@@ -17,7 +17,7 @@
 /**
  * This file contains main class for Flexible sections course format.
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,21 +25,21 @@
 defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/course/format/lib.php');
 
-use format_flexsections\constants;
+use format_flextiles\constants;
 use core\output\inplace_editable;
-use format_flexsections\local\helpers\preferences;
+use format_flextiles\local\helpers\preferences;
 
-define('FORMAT_FLEXSECTIONS_COLLAPSED', 1);
-define('FORMAT_FLEXSECTIONS_EXPANDED', 0);
+define('format_flextiles_COLLAPSED', 1);
+define('format_flextiles_EXPANDED', 0);
 
 /**
  * Main class for the Flexible sections course format.
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class format_flexsections extends core_courseformat\base {
+class format_flextiles extends core_courseformat\base {
     use preferences;
 
     /**
@@ -75,7 +75,7 @@ class format_flexsections extends core_courseformat\base {
      * @return bool
      */
     public function uses_indentation(): bool {
-        return (get_config('format_flexsections', 'indentation')) ? true : false;
+        return (get_config('format_flextiles', 'indentation')) ? true : false;
     }
 
     /**
@@ -84,7 +84,7 @@ class format_flexsections extends core_courseformat\base {
      * @return int
      */
     public function get_max_section_depth(): int {
-        $limit = (int)get_config('format_flexsections', 'maxsectiondepth');
+        $limit = (int)get_config('format_flextiles', 'maxsectiondepth');
         return max(1, min($limit, 100));
     }
 
@@ -147,7 +147,7 @@ class format_flexsections extends core_courseformat\base {
     public function get_default_section_name($section) {
         if ($section->section == 0) {
             // Return the general section.
-            return get_string('section0name', 'format_flexsections');
+            return get_string('section0name', 'format_flextiles');
         } else {
             // Use course_format::get_default_section_name implementation which
             // will display the section name in "Topic n" format.
@@ -208,7 +208,7 @@ class format_flexsections extends core_courseformat\base {
             }
         } else if ($sectionno) {
             // Check if this section has separate page.
-            if ($section->collapsed == FORMAT_FLEXSECTIONS_COLLAPSED) {
+            if ($section->collapsed == format_flextiles_COLLAPSED) {
                 if ($permalink) {
                     $url->param('sectionid', $sectionid);
                 } else {
@@ -432,16 +432,16 @@ class format_flexsections extends core_courseformat\base {
             ],
             'collapsed' => [
                 'type' => PARAM_INT,
-                'label' => get_string('displaycontent', 'format_flexsections'),
+                'label' => get_string('displaycontent', 'format_flextiles'),
                 'element_type' => 'select',
                 'element_attributes' => [
                     [
-                        FORMAT_FLEXSECTIONS_EXPANDED => new lang_string('showexpanded', 'format_flexsections'),
-                        FORMAT_FLEXSECTIONS_COLLAPSED => new lang_string('showcollapsed', 'format_flexsections'),
+                        format_flextiles_EXPANDED => new lang_string('showexpanded', 'format_flextiles'),
+                        format_flextiles_COLLAPSED => new lang_string('showcollapsed', 'format_flextiles'),
                     ],
                 ],
                 'cache' => true,
-                'cachedefault' => FORMAT_FLEXSECTIONS_EXPANDED,
+                'cachedefault' => format_flextiles_EXPANDED,
                 'default' => COURSE_DISPLAY_SINGLEPAGE,
             ],
         ];
@@ -461,47 +461,47 @@ class format_flexsections extends core_courseformat\base {
         if ($courseformatoptions === false) {
             $courseformatoptions = [
                 'showsection0title' => [
-                    'default' => get_config('format_flexsections', 'showsection0titledefault') ?? 0,
+                    'default' => get_config('format_flextiles', 'showsection0titledefault') ?? 0,
                     'type' => PARAM_BOOL,
                 ],
                 'courseindexdisplay' => [
-                    'default' => get_config('format_flexsections', 'courseindexdisplay') ?? 0,
+                    'default' => get_config('format_flextiles', 'courseindexdisplay') ?? 0,
                     'type' => PARAM_INT,
                 ],
                 'accordion' => [
-                    'default' => (bool)get_config('format_flexsections', 'accordion'),
+                    'default' => (bool)get_config('format_flextiles', 'accordion'),
                     'type' => PARAM_BOOL,
                 ],
                 'cmbacklink' => [
-                    'default' => (bool)get_config('format_flexsections', 'cmbacklink'),
+                    'default' => (bool)get_config('format_flextiles', 'cmbacklink'),
                     'type' => PARAM_BOOL,
                 ],
             ];
         }
         if ($foreditform && !isset($courseformatoptions['showsection0title']['label'])) {
             $options = [
-                constants::COURSEINDEX_FULL => get_string('courseindexfull', 'format_flexsections'),
-                constants::COURSEINDEX_SECTIONS => get_string('courseindexsections', 'format_flexsections'),
-                constants::COURSEINDEX_NONE => get_string('courseindexnone', 'format_flexsections'),
+                constants::COURSEINDEX_FULL => get_string('courseindexfull', 'format_flextiles'),
+                constants::COURSEINDEX_SECTIONS => get_string('courseindexsections', 'format_flextiles'),
+                constants::COURSEINDEX_NONE => get_string('courseindexnone', 'format_flextiles'),
             ];
             $courseformatoptionsedit = [
                 'showsection0title' => [
-                    'label' => new lang_string('showsection0title', 'format_flexsections'),
+                    'label' => new lang_string('showsection0title', 'format_flextiles'),
                     'help' => 'showsection0title',
-                    'help_component' => 'format_flexsections',
+                    'help_component' => 'format_flextiles',
                     'element_type' => 'advcheckbox',
                 ],
                 'courseindexdisplay' => [
-                    'label' => new lang_string('courseindexdisplay', 'format_flexsections'),
+                    'label' => new lang_string('courseindexdisplay', 'format_flextiles'),
                     'element_type' => 'select',
                     'element_attributes' => [$options],
                 ],
                 'accordion' => [
-                    'label' => new lang_string('accordion', 'format_flexsections'),
+                    'label' => new lang_string('accordion', 'format_flextiles'),
                     'element_type' => 'advcheckbox',
                 ],
                 'cmbacklink' => [
-                    'label' => new lang_string('cmbacklink', 'format_flexsections'),
+                    'label' => new lang_string('cmbacklink', 'format_flextiles'),
                     'element_type' => 'advcheckbox',
                 ],
             ];
@@ -571,14 +571,14 @@ class format_flexsections extends core_courseformat\base {
         $editlabel = null
     ) {
         if (empty($edithint)) {
-            $edithint = new lang_string('editsectionname', 'format_flexsections');
+            $edithint = new lang_string('editsectionname', 'format_flextiles');
         }
         if (empty($editlabel)) {
             $title = get_section_name($section->course, $section);
-            $editlabel = new lang_string('newsectionname', 'format_flexsections', $title);
+            $editlabel = new lang_string('newsectionname', 'format_flextiles', $title);
         }
         $section = $this->get_section($section);
-        if ($linkifneeded && $section->collapsed != FORMAT_FLEXSECTIONS_COLLAPSED) {
+        if ($linkifneeded && $section->collapsed != format_flextiles_COLLAPSED) {
             $linkifneeded = false;
         }
         return parent::inplace_editable_render_section_name($section, $linkifneeded, $editable, $edithint, $editlabel);
@@ -631,7 +631,7 @@ class format_flexsections extends core_courseformat\base {
 
         if ($section->section && ($action === 'showexpanded' || $action === 'showcollapsed')) {
             require_capability('moodle/course:update', context_course::instance($this->courseid));
-            $newvalue = ($action === 'showexpanded') ? FORMAT_FLEXSECTIONS_EXPANDED : FORMAT_FLEXSECTIONS_COLLAPSED;
+            $newvalue = ($action === 'showexpanded') ? format_flextiles_EXPANDED : format_flextiles_COLLAPSED;
             course_update_section($this->courseid, $section, ['collapsed' => $newvalue]);
             // TODO what to return?
             return null;
@@ -648,7 +648,7 @@ class format_flexsections extends core_courseformat\base {
 
         // For show/hide actions call the parent method and return the new content for .section_availability element.
         $rv = parent::section_action($section, $action, $sr);
-        $renderer = $PAGE->get_renderer('format_flexsections');
+        $renderer = $PAGE->get_renderer('format_flextiles');
 
         if (!($section instanceof section_info)) {
             $modinfo = course_modinfo::instance($this->courseid);
@@ -701,7 +701,7 @@ class format_flexsections extends core_courseformat\base {
      */
     public function find_collapsed_parent($section, $returnid = false) {
         $section = $this->get_section($section);
-        if (!$section->section || $section->collapsed == FORMAT_FLEXSECTIONS_COLLAPSED) {
+        if (!$section->section || $section->collapsed == format_flextiles_COLLAPSED) {
             return $returnid ? $section->id : $section->section;
         } else {
             return $this->find_collapsed_parent($section->parent, $returnid);
@@ -792,7 +792,7 @@ class format_flexsections extends core_courseformat\base {
     /**
      * Allows course format to execute code on moodle_page::set_course()
      *
-     * format_flexsections processes additional attributes in the view course URL
+     * format_flextiles processes additional attributes in the view course URL
      * to manipulate sections and redirect to course view page
      *
      * @param moodle_page $page instance of page calling set_course
@@ -875,13 +875,13 @@ class format_flexsections extends core_courseformat\base {
                 $switchcollapsed && confirm_sesskey() && has_capability('moodle/course:update', $context)
                 && ($section = $this->get_section($switchcollapsed))
             ) {
-                if ($section->collapsed == FORMAT_FLEXSECTIONS_EXPANDED) {
-                    $newvalue = FORMAT_FLEXSECTIONS_COLLAPSED;
+                if ($section->collapsed == format_flextiles_EXPANDED) {
+                    $newvalue = format_flextiles_COLLAPSED;
                 } else {
-                    $newvalue = FORMAT_FLEXSECTIONS_EXPANDED;
+                    $newvalue = format_flextiles_EXPANDED;
                 }
                 $this->update_section_format_options(['id' => $section->id, 'collapsed' => $newvalue]);
-                if ($newvalue == FORMAT_FLEXSECTIONS_COLLAPSED) {
+                if ($newvalue == format_flextiles_COLLAPSED) {
                     if (!isset($options['sr'])) {
                         $options['sr'] = $this->find_collapsed_parent($section->parent);
                     }
@@ -1245,7 +1245,7 @@ class format_flexsections extends core_courseformat\base {
             return [[], []];
         }
 
-        $lockfactory = \core\lock\lock_config::get_lock_factory('format_flexsections_delete_section');
+        $lockfactory = \core\lock\lock_config::get_lock_factory('format_flextiles_delete_section');
 
         if (!($lock = $lockfactory->get_lock('course_modification_lock', 10))) {
             throw new moodle_exception('locktimeout');
@@ -1608,7 +1608,7 @@ class format_flexsections extends core_courseformat\base {
  * @param mixed $newvalue
  * @return ?inplace_editable
  */
-function format_flexsections_inplace_editable($itemtype, $itemid, $newvalue) {
+function format_flextiles_inplace_editable($itemtype, $itemid, $newvalue) {
     global $DB, $CFG;
     require_once($CFG->dirroot . '/course/lib.php');
     if ($itemtype === 'sectionname' || $itemtype === 'sectionnamenl') {
@@ -1624,9 +1624,9 @@ function format_flexsections_inplace_editable($itemtype, $itemid, $newvalue) {
 /**
  * Get icon mapping for font-awesome.
  */
-function format_flexsections_get_fontawesome_icon_map() {
+function format_flextiles_get_fontawesome_icon_map() {
     return [
-        'format_flexsections:mergeup' => 'fa-level-up',
+        'format_flextiles:mergeup' => 'fa-level-up',
     ];
 }
 
@@ -1635,7 +1635,7 @@ function format_flexsections_get_fontawesome_icon_map() {
  *
  * @return cm_info|null
  */
-function format_flexsections_add_back_link_to_cm(): ?cm_info {
+function format_flextiles_add_back_link_to_cm(): ?cm_info {
     global $PAGE, $CFG;
     if (
         $PAGE->course
@@ -1658,14 +1658,14 @@ function format_flexsections_add_back_link_to_cm(): ?cm_info {
  *
  * @return string
  */
-function format_flexsections_before_footer() {
+function format_flextiles_before_footer() {
     // This is an implementation of a legacy callback that will only be called in older Moodle versions.
     // It will not be called in Moodle versions that contain the hook core\hook\output\before_footer_html_generation,
-    // instead, the callback format_flexsections\local\hooks\output\before_footer_html_generation::callback will be executed.
+    // instead, the callback format_flextiles\local\hooks\output\before_footer_html_generation::callback will be executed.
 
     global $OUTPUT;
-    if ($cm = format_flexsections_add_back_link_to_cm()) {
-        return $OUTPUT->render_from_template('format_flexsections/back_link_in_cms', [
+    if ($cm = format_flextiles_add_back_link_to_cm()) {
+        return $OUTPUT->render_from_template('format_flextiles/back_link_in_cms', [
             'backtosection' => [
                 'url' => course_get_url($cm->course, $cm->sectionnum)->out(false),
                 'sectionname' => get_section_name($cm->course, $cm->sectionnum),

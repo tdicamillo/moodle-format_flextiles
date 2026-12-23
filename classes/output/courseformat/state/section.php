@@ -14,18 +14,18 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\output\courseformat\state;
-use format_flexsections\constants;
+namespace format_flextiles\output\courseformat\state;
+use format_flextiles\constants;
 
 /**
  * Contains the ajax update section structure.
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class section extends \core_courseformat\output\local\state\section {
-    /** @var \format_flexsections the course format class */
+    /** @var \format_flextiles the course format class */
     protected $format;
 
     /**
@@ -41,7 +41,7 @@ class section extends \core_courseformat\output\local\state\section {
         $data->parentid = $this->section->parent ? $this->format->get_modinfo()->get_section_info($this->section->parent)->id : 0;
 
         // For sections that are displayed as a link do not print list of cms or controls.
-        $showaslink = $this->section->collapsed == FORMAT_FLEXSECTIONS_COLLAPSED
+        $showaslink = $this->section->collapsed == format_flextiles_COLLAPSED
             && $this->format->get_viewed_section() != $this->section->section;
         $data->showaslink = $showaslink;
         $data->children = [];

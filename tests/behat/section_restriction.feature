@@ -1,5 +1,5 @@
-@format @format_flexsections @javascript
-Feature: Testing section restrictions in format_flexsections
+@format @format_flextiles @javascript
+Feature: Testing section restrictions in format_flextiles
 
   Background:
     Given the following "users" exist:
@@ -8,7 +8,7 @@ Feature: Testing section restrictions in format_flexsections
       | student2 | Mary      | Student  | student2@example.com |
       | teacher1 | Terry     | Teacher  | teacher1@example.com |
     And the following config values are set as admin:
-      | maxsectiondepth | 4 | format_flexsections |
+      | maxsectiondepth | 4 | format_flextiles |
     And the following "courses" exist:
       | fullname | shortname | format       | numsections | enablecompletion |
       | Course 1 | C1        | flexsections | 3           | 1                |

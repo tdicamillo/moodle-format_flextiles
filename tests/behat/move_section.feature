@@ -1,4 +1,4 @@
-@format @format_flexsections @javascript
+@format @format_flextiles @javascript
 Feature: Moving sections in a course in flexsections format
 
   Scenario: Move sections in flexsections format

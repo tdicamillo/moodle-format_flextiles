@@ -20,7 +20,7 @@ import BaseSection from "core_courseformat/local/courseindex/section";
  *
  * This component is used to control specific course section interactions like drag and drop.
  *
- * @module     format_flexsections/local/courseindex/section
+ * @module     format_flextiles/local/courseindex/section
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

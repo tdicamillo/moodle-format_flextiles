@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\output\courseformat\content;
+namespace format_flextiles\output\courseformat\content;
 
 use stdClass;
 
 /**
  * Contains the section controls output class.
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class section extends \core_courseformat\output\local\content\section {
-    /** @var \format_flexsections the course format */
+    /** @var \format_flextiles the course format */
     protected $format;
 
     /** @var int subsection level */
@@ -39,7 +39,7 @@ class section extends \core_courseformat\output\local\content\section {
      * @return string
      */
     public function get_template_name(\renderer_base $renderer): string {
-        return 'format_flexsections/local/content/section';
+        return 'format_flextiles/local/content/section';
     }
 
     /**
@@ -55,7 +55,7 @@ class section extends \core_courseformat\output\local\content\section {
         $data = parent::export_for_template($output);
 
         // For sections that are displayed as a link do not print list of cms or controls.
-        $showaslink = $this->section->collapsed == FORMAT_FLEXSECTIONS_COLLAPSED
+        $showaslink = $this->section->collapsed == format_flextiles_COLLAPSED
             && $this->format->get_viewed_section() != $this->section->section;
 
         $data->showaslink = $showaslink;

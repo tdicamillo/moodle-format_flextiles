@@ -1,4 +1,4 @@
-@format @format_flexsections @javascript
+@format @format_flextiles @javascript
 Feature: Deleting sections in flexsections format
   In order to organise the content in the course
   As a teacher

@@ -1,4 +1,4 @@
-[![MDL Shield](https://img.shields.io/endpoint?url=https%3A%2F%2Fmdlshield.com%2Fapi%2Fbadge%2Fformat_flexsections)](https://mdlshield.com/plugins/format_flexsections)
+[![MDL Shield](https://img.shields.io/endpoint?url=https%3A%2F%2Fmdlshield.com%2Fapi%2Fbadge%2Fformat_flextiles)](https://mdlshield.com/plugins/format_flextiles)
 
 # Flexible sections course format for Moodle
 
@@ -13,4 +13,4 @@ In this course format:
 
 Please note that if section has both activities and subsections activities are displayed first.
 
-See also https://moodle.org/plugins/format_flexsections
+See also https://moodle.org/plugins/format_flextiles

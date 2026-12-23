@@ -17,7 +17,7 @@
 /**
  * Upgrade scripts for Flexible sections course format.
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,7 +28,7 @@
  * @param int|float $oldversion the version we are upgrading from
  * @return bool result
  */
-function xmldb_format_flexsections_upgrade($oldversion) {
+function xmldb_format_flextiles_upgrade($oldversion) {
     global $CFG, $DB;
 
     return true;

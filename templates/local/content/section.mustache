@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_flexsections/local/content/section
+    @template format_flextiles/local/content/section
 
     Displays a course section.
 
@@ -108,13 +108,13 @@
         data-number="{{num}}"
     >
         {{$ core_courseformat/local/content/section/content }}
-            {{> format_flexsections/local/content/section/content }}
+            {{> format_flextiles/local/content/section/content }}
        {{/ core_courseformat/local/content/section/content }}
 
     </div>
 
     {{#addsectionafter}}
-        {{> format_flexsections/local/content/addsection}}
+        {{> format_flextiles/local/content/addsection}}
     {{/addsectionafter}}
 </li>
 

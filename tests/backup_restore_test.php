@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections;
+namespace format_flextiles;
 
 use backup;
 use backup_controller;
@@ -23,10 +23,10 @@ use restore_controller;
 /**
  * Backup and restore tests for flexible sections course format.
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  2026 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \format_flexsections
+ * @covers     \format_flextiles
  */
 final class backup_restore_test extends \advanced_testcase {
     /**
@@ -43,7 +43,7 @@ final class backup_restore_test extends \advanced_testcase {
     /**
      * Test that partial course import does not create orphan sections.
      *
-     * Regression test for https://github.com/marinaglancy/moodle-format_flexsections/issues/17
+     * Regression test for https://github.com/marinaglancy/moodle-format_flextiles/issues/17
      * When importing a flexsections course and excluding a subsection, the excluded subsection
      * should not appear as a new top-level "Topic N" section in the target course.
      */
@@ -59,7 +59,7 @@ final class backup_restore_test extends \advanced_testcase {
             ['numsections' => 1, 'format' => 'flexsections', 'shortname' => 'source'],
             ['createsections' => true]
         );
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course1);
 
         // Create subsections: C1.1 and C1.2 under section 1.
@@ -175,7 +175,7 @@ final class backup_restore_test extends \advanced_testcase {
             ['numsections' => 1, 'format' => 'flexsections', 'shortname' => 'source'],
             ['createsections' => true]
         );
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course1);
 
         // Name the parent section.

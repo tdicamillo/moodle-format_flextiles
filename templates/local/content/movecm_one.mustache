@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_flexsections/local/content/movecm_one
+    @template format_flextiles/local/content/movecm_one
 
     Displays the course index.
 
@@ -90,7 +90,7 @@
                            data-for="cm"
                            data-id="{{id}}"
                         >
-                            {{#str}} movebeforecm, format_flexsections, {{{name}}} {{/str}}
+                            {{#str}} movebeforecm, format_flextiles, {{{name}}} {{/str}}
                         </a>
                     </li>
                 {{/cms}}
@@ -102,15 +102,15 @@
                    data-id="{{id}}"
                 >
                     {{#hascms}}
-                        {{#str}} movecmendofsection, format_flexsections, {{{title}}} {{/str}}
+                        {{#str}} movecmendofsection, format_flextiles, {{{title}}} {{/str}}
                     {{/hascms}}
                     {{^hascms}}
-                        {{#str}} movecmsection, format_flexsections, {{{title}}} {{/str}}
+                        {{#str}} movecmsection, format_flextiles, {{{title}}} {{/str}}
                     {{/hascms}}
                 </a>
             </li>
             {{#children}}
-                {{> format_flexsections/local/content/movecm_one }}
+                {{> format_flextiles/local/content/movecm_one }}
             {{/children}}
         </ul>
 

@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_flexsections/local/content
+    @template format_flextiles/local/content
 
     Displays the complete course format.
 
@@ -83,7 +83,7 @@
     }
 }}
 
-{{> format_flexsections/local/navigate_back_to }}
+{{> format_flextiles/local/navigate_back_to }}
 
 <div id="{{uniqid}}-course-format" data-flexsections-accordion="{{{accordion}}}"
         data-flexsections-mainsection="{{mainsection}}">
@@ -91,24 +91,24 @@
     {{{completionhelp}}}
     <ul class="{{format}} flexsections-level-0" data-for="course_sectionlist">
         {{#initialsection}}
-            {{> format_flexsections/local/content/section }}
+            {{> format_flextiles/local/content/section }}
         {{/initialsection}}
         {{#sections}}
-            {{> format_flexsections/local/content/section }}
+            {{> format_flextiles/local/content/section }}
         {{/sections}}
     </ul>
     {{#hasnavigation}}
         <div class="single-section">
             {{#sectionnavigation}}
-                {{> format_flexsections/local/content/section }}
+                {{> format_flextiles/local/content/section }}
             {{/sectionnavigation}}
             <ul class="{{format}}">
                 {{#singlesection}}
-                    {{> format_flexsections/local/content/section }}
+                    {{> format_flextiles/local/content/section }}
                 {{/singlesection}}
             </ul>
             {{#sectionselector}}
-                {{> format_flexsections/local/content/section }}
+                {{> format_flextiles/local/content/section }}
             {{/sectionselector}}
         </div>
     {{/hasnavigation}}
@@ -119,7 +119,7 @@
     {{/bulkedittools}}
 </div>
 {{#js}}
-    require(['format_flexsections/local/content'], function(component) {
+    require(['format_flextiles/local/content'], function(component) {
         component.init('{{uniqid}}-course-format', {}, {{sectionreturn}});
     });
 {{/js}}

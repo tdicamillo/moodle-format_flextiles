@@ -15,12 +15,12 @@
 
 import BaseDrawer from 'core_courseformat/local/courseindex/drawer';
 import {getCurrentCourseEditor} from 'core_courseformat/courseeditor';
-import Exporter from "format_flexsections/local/courseeditor/exporter";
+import Exporter from "format_flextiles/local/courseeditor/exporter";
 
 /**
  * Course format component
  *
- * @module     format_flexsections/local/courseindex/drawer
+ * @module     format_flextiles/local/courseindex/drawer
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

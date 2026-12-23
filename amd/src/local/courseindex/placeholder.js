@@ -16,12 +16,12 @@
 import Templates from 'core/templates';
 import {getCurrentCourseEditor} from 'core_courseformat/courseeditor';
 import BasePlaceholder from 'core_courseformat/local/courseindex/placeholder';
-import Exporter from "format_flexsections/local/courseeditor/exporter";
+import Exporter from "format_flextiles/local/courseeditor/exporter";
 
 /**
  * Course index placeholder replacer.
  *
- * @module     format_flexsections/local/courseindex/placeholder
+ * @module     format_flextiles/local/courseindex/placeholder
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -57,7 +57,7 @@ export default class Component extends BasePlaceholder {
         try {
             // To render an HTML into our component we just use the regular Templates module.
             const {html, js} = await Templates.renderForPromise(
-                'format_flexsections/local/courseindex/courseindex',
+                'format_flextiles/local/courseindex/courseindex',
                 data,
             );
             Templates.replaceNode(this.element, html, js);

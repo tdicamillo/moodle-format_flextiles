@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\output\courseformat\content\cm;
+namespace format_flextiles\output\courseformat\content\cm;
 
 use action_menu;
 use action_menu_link;
@@ -32,12 +32,12 @@ use stdClass;
 /**
  * Class to render a course module menu inside a course format.
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class controlmenu extends \core_courseformat\output\local\content\cm\controlmenu {
-    /** @var \format_flexsections the course format */
+    /** @var \format_flextiles the course format */
     protected $format;
 
     /**

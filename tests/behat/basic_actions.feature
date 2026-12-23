@@ -1,4 +1,4 @@
-@format @format_flexsections @javascript
+@format @format_flextiles @javascript
 Feature: Using course in flexsections format
   In order to use flexsections format
   As a teacher and student
@@ -11,7 +11,7 @@ Feature: Using course in flexsections format
       | student2 | Mary | Student | student2@example.com |
       | teacher1 | Terry | Teacher | teacher1@example.com |
     And the following config values are set as admin:
-      | maxsectiondepth | 4 | format_flexsections |
+      | maxsectiondepth | 4 | format_flextiles |
     And the following "courses" exist:
       | fullname | shortname | format       | numsections |
       | Course 1 | C1        | flexsections | 0           |

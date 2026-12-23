@@ -20,11 +20,11 @@
  * Cleans up after partial course import by removing empty orphan sections
  * and renumbering to close gaps left by excluded subsections.
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  2026 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class restore_format_flexsections_plugin extends restore_format_plugin {
+class restore_format_flextiles_plugin extends restore_format_plugin {
     /**
      * Returns the paths to be handled by the plugin at course level.
      *

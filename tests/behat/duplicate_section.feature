@@ -1,5 +1,5 @@
-@format @format_flexsections
-Feature: Duplicate a section in format_flexsections
+@format @format_flextiles
+Feature: Duplicate a section in format_flextiles
   In order to set up my course contents quickly
   As a teacher
   I need to duplicate sections inside the same course

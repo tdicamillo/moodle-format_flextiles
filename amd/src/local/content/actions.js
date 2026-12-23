@@ -23,7 +23,7 @@ import Pending from "core/pending";
 /**
  * Actions
  *
- * @module     format_flexsections/local/content/actions
+ * @module     format_flextiles/local/content/actions
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -105,7 +105,7 @@ export default class extends BaseComponent {
         if (cmList.length || sectionInfo.hassummary || sectionInfo.rawtitle || sectionInfo.children.length) {
             getStrings([
                 {key: 'confirm', component: 'moodle'},
-                {key: 'confirmdelete', component: 'format_flexsections'},
+                {key: 'confirmdelete', component: 'format_flextiles'},
                 {key: 'yes', component: 'moodle'},
                 {key: 'no', component: 'moodle'}
             ]).done((strings) => {
@@ -144,7 +144,7 @@ export default class extends BaseComponent {
         if (cmList.length || sectionInfo.hassummary || sectionInfo.rawtitle || sectionInfo.children.length) {
             getStrings([
                 {key: 'confirm', component: 'moodle'},
-                {key: 'confirmmerge', component: 'format_flexsections'},
+                {key: 'confirmmerge', component: 'format_flextiles'},
                 {key: 'yes', component: 'moodle'},
                 {key: 'no', component: 'moodle'}
             ]).done((strings) => {
@@ -204,7 +204,7 @@ export default class extends BaseComponent {
         })
             .then(modal => {
                 // eslint-disable-next-line promise/no-nesting
-                Templates.render('format_flexsections/local/content/movesection', data).
+                Templates.render('format_flextiles/local/content/movesection', data).
                 then((body) => {
                     modal.setBody(body);
                     this._setupMoveSection(modal, modal.getBody()[0], sectionId, data);
@@ -248,7 +248,7 @@ export default class extends BaseComponent {
         })
             .then(modal => {
                 // eslint-disable-next-line promise/no-nesting
-                Templates.render('format_flexsections/local/content/movecm', data).
+                Templates.render('format_flextiles/local/content/movecm', data).
                 then((body) => {
                     modal.setBody(body);
                     this._setupMoveCm(modal, modal.getBody()[0], cmId, data);

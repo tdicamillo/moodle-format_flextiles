@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\output\courseformat\content\section;
+namespace format_flextiles\output\courseformat\content\section;
 
 use action_menu;
 use action_menu_link_secondary;
@@ -28,12 +28,12 @@ use stdClass;
 /**
  * Class to render a course section menu.
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class controlmenu extends \core_courseformat\output\local\content\section\controlmenu {
-    /** @var \format_flexsections the course format class */
+    /** @var \format_flextiles the course format class */
     protected $format;
 
     /** @var section_info the course section class */
@@ -74,7 +74,7 @@ class controlmenu extends \core_courseformat\output\local\content\section\contro
             $controls['addsubsection'] = new \core\output\action_menu\link_secondary(
                 $addsubsectionurl,
                 new pix_icon('t/add', '', 'moodle', ['class' => 'iconsmall']),
-                get_string('addsubsection', 'format_flexsections'),
+                get_string('addsubsection', 'format_flextiles'),
                 [
                     'class' => 'editing_addsubsection',
                     'data-action-flexsections' => 'addSubSection',
@@ -122,18 +122,18 @@ class controlmenu extends \core_courseformat\output\local\content\section\contro
                 'class' => 'editing_collapsed',
                 'data-id' => $section->id,
             ];
-            if ($section->collapsed == FORMAT_FLEXSECTIONS_COLLAPSED) {
+            if ($section->collapsed == format_flextiles_COLLAPSED) {
                 $controls['collapsed'] = new \core\output\action_menu\link_secondary(
                     $collapseurl,
                     new pix_icon('t/expanded', '', 'moodle', ['class' => 'iconsmall']),
-                    get_string('showexpanded', 'format_flexsections'),
+                    get_string('showexpanded', 'format_flextiles'),
                     $attrs
                 );
             } else {
                 $controls['collapsed'] = new \core\output\action_menu\link_secondary(
                     $collapseurl,
                     new pix_icon('t/collapsed', '', 'moodle', ['class' => 'iconsmall']),
-                    get_string('showcollapsed', 'format_flexsections'),
+                    get_string('showcollapsed', 'format_flextiles'),
                     $attrs
                 );
             }
@@ -146,8 +146,8 @@ class controlmenu extends \core_courseformat\output\local\content\section\contro
             $mergeupurl = new moodle_url($url, ['mergeup' => $section->section]);
             $controls['mergeup'] = new \core\output\action_menu\link_secondary(
                 $mergeupurl,
-                new pix_icon('mergeup', '', 'format_flexsections', ['class' => 'iconsmall']),
-                get_string('mergeup', 'format_flexsections'),
+                new pix_icon('mergeup', '', 'format_flextiles', ['class' => 'iconsmall']),
+                get_string('mergeup', 'format_flextiles'),
                 [
                     'class' => 'editing_mergeup',
                     'data-action-flexsections' => 'mergeup',
@@ -183,16 +183,16 @@ class controlmenu extends \core_courseformat\output\local\content\section\contro
             // Override delete to use plugin action.
             $parentcontrols['delete']->attributes['data-action-flexsections'] = 'delete';
             $parentcontrols['delete']->attributes['data-action'] = null;
-            $parentcontrols['delete']->text = get_string('deletesection', 'format_flexsections');
+            $parentcontrols['delete']->text = get_string('deletesection', 'format_flextiles');
         }
 
         // Change some labels from parent class.
         if (!empty($parentcontrols['visibility'])) {
             $parentcontrols['visibility']->text = $parentcontrols['visibility']->attributes['data-action'] === 'sectionHide' ?
-                get_string('hidefromothers', 'format_flexsections') : get_string('showfromothers', 'format_flexsections');
+                get_string('hidefromothers', 'format_flextiles') : get_string('showfromothers', 'format_flextiles');
         }
         if (!empty($parentcontrols['edit'])) {
-            $parentcontrols['edit']->text = get_string('editsection', 'format_flexsections');
+            $parentcontrols['edit']->text = get_string('editsection', 'format_flextiles');
         }
 
         if (array_key_exists('permalink', $parentcontrols)) {

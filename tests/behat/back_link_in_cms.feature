@@ -1,4 +1,4 @@
-@format @format_flexsections @javascript
+@format @format_flextiles @javascript
 Feature: Return to section from activity in format flexsections
 
   Background:
@@ -13,7 +13,7 @@ Feature: Return to section from activity in format flexsections
       | user    | course | role           |
       | student | C1     | student        |
       | teacher | C1     | editingteacher |
-    And the following "format_flexsections > sections" exist:
+    And the following "format_flextiles > sections" exist:
       | name | course | parent | collapsed |
       | t100 | C1     |        | 0         |
       | t200 | C1     |        | 0         |

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\courseformat;
+namespace format_flextiles\courseformat;
 
 use context_course;
 use core_courseformat\stateupdates;
@@ -25,7 +25,7 @@ use moodle_exception;
 /**
  * class stateactions
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -54,7 +54,7 @@ class stateactions extends \core_courseformat\stateactions {
         $coursecontext = context_course::instance($course->id);
         require_capability('moodle/course:movesections', $coursecontext);
 
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course);
         $modinfo = $format->get_modinfo();
 
@@ -148,7 +148,7 @@ class stateactions extends \core_courseformat\stateactions {
         require_capability('moodle/course:update', $coursecontext);
 
         $modinfo = get_fast_modinfo($course);
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course->id);
 
         $this->validate_sections($course, [$targetsectionid], __FUNCTION__);
@@ -174,7 +174,7 @@ class stateactions extends \core_courseformat\stateactions {
      * @throws moodle_exception
      */
     protected function check_maxsections(stdClass $course) {
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course->id);
         $cnt = $format->get_number_of_toplevel_sections();
         $maxsections = $format->get_max_toplevel_sections();
@@ -193,11 +193,11 @@ class stateactions extends \core_courseformat\stateactions {
      */
     protected function check_maxdepth(stdClass $course, \section_info $targetsection) {
         // Validate if we do not exceed depth.
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course->id);
         $targetsectiondepth = $format->get_section_depth($targetsection);
         if ($targetsectiondepth >= $format->get_max_section_depth()) {
-            throw new moodle_exception('errorsectiondepthexceeded', 'format_flexsections');
+            throw new moodle_exception('errorsectiondepthexceeded', 'format_flextiles');
         }
     }
 
@@ -241,7 +241,7 @@ class stateactions extends \core_courseformat\stateactions {
         $coursecontext = context_course::instance($course->id);
         require_capability('moodle/course:update', $coursecontext);
 
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course->id);
 
         // Calculate position to insert new section (parent and number of the next section).
@@ -281,7 +281,7 @@ class stateactions extends \core_courseformat\stateactions {
         ?int $targetcmid = null
     ): void {
         require_capability('moodle/course:update', context_course::instance($course->id));
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course);
         $modinfo = $format->get_modinfo();
         $targetsection = $modinfo->get_section_info_by_id($targetsectionid, MUST_EXIST);
@@ -311,7 +311,7 @@ class stateactions extends \core_courseformat\stateactions {
         ?int $targetcmid = null
     ): void {
         require_capability('moodle/course:update', context_course::instance($course->id));
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course);
         $modinfo = $format->get_modinfo();
         $targetsection = $modinfo->get_section_info_by_id($targetsectionid, MUST_EXIST);
@@ -351,7 +351,7 @@ class stateactions extends \core_courseformat\stateactions {
         require_capability('moodle/course:movesections', $coursecontext);
 
         $modinfo = get_fast_modinfo($course);
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course);
         $sectionid = array_shift($ids);
 
@@ -386,7 +386,7 @@ class stateactions extends \core_courseformat\stateactions {
     ) {
         global $DB;
         $format  = course_get_format($course);
-        if (!$format instanceof \format_flexsections) {
+        if (!$format instanceof \format_flextiles) {
             return;
         }
         foreach ($ids as $id) {
@@ -421,14 +421,14 @@ class stateactions extends \core_courseformat\stateactions {
     ): void {
         $this->validate_sections($course, $ids, __FUNCTION__);
         require_capability('moodle/course:update', context_course::instance($course->id));
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course);
         $modinfo = $format->get_modinfo();
         foreach ($this->get_section_info($modinfo, $ids) as $section) {
-            if ($section->collapsed == FORMAT_FLEXSECTIONS_EXPANDED) {
-                $newvalue = FORMAT_FLEXSECTIONS_COLLAPSED;
+            if ($section->collapsed == format_flextiles_EXPANDED) {
+                $newvalue = format_flextiles_COLLAPSED;
             } else {
-                $newvalue = FORMAT_FLEXSECTIONS_EXPANDED;
+                $newvalue = format_flextiles_EXPANDED;
             }
             $format->update_section_format_options(['id' => $section->id, 'collapsed' => $newvalue]);
             rebuild_course_cache($course->id, true);

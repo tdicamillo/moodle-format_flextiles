@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\privacy;
+namespace format_flextiles\privacy;
 
 use core_privacy\local\metadata\null_provider;
 
 /**
  * Privacy Subsystem for Flexible sections course format implementing null_provider.
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

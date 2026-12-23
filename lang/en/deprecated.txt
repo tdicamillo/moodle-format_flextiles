@@ -1,4 +1,4 @@
-addsubsectionfor,format_flexsections
-cancelmoving,format_flexsections
-removemarker,format_flexsections
-setmarker,format_flexsections
+addsubsectionfor,format_flextiles
+cancelmoving,format_flextiles
+removemarker,format_flextiles
+setmarker,format_flextiles

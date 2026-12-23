@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\local\hooks\output;
+namespace format_flextiles\local\hooks\output;
 
 /**
- * Hook callbacks for format_flexsections
+ * Hook callbacks for format_flextiles
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  2024 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -40,8 +40,8 @@ class before_footer_html_generation {
             return;
         }
 
-        if ($cm = format_flexsections_add_back_link_to_cm()) {
-            $hook->add_html($OUTPUT->render_from_template('format_flexsections/back_link_in_cms', [
+        if ($cm = format_flextiles_add_back_link_to_cm()) {
+            $hook->add_html($OUTPUT->render_from_template('format_flextiles/back_link_in_cms', [
                 'backtosection' => [
                     'url' => course_get_url($cm->course, $cm->sectionnum)->out(false),
                     'sectionname' => get_section_name($cm->course, $cm->sectionnum),

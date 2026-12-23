@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\local\helpers;
-use format_flexsections;
+namespace format_flextiles\local\helpers;
+use format_flextiles;
 
 /**
  * Tests for Flexible sections format
  *
- * @covers     \format_flexsections\local\helpers\preferences
- * @package    format_flexsections
+ * @covers     \format_flextiles\local\helpers\preferences
+ * @package    format_flextiles
  * @category   test
  * @copyright  Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -38,23 +38,23 @@ final class preferences_test extends \advanced_testcase {
         $user = $this->getDataGenerator()->create_user();
         $this->setUser($user);
 
-        format_flexsections::set_long_preference('name', 'value');
-        $this->assertEquals('value', format_flexsections::get_long_preference('name'));
+        format_flextiles::set_long_preference('name', 'value');
+        $this->assertEquals('value', format_flextiles::get_long_preference('name'));
         $preferences = get_user_preferences();
         $this->assertArrayHasKey('name', $preferences);
         $this->assertArrayNotHasKey('name#1', $preferences);
 
         $longpref = random_string(2000);
-        format_flexsections::set_long_preference('name', $longpref);
-        $this->assertEquals($longpref, format_flexsections::get_long_preference('name'));
+        format_flextiles::set_long_preference('name', $longpref);
+        $this->assertEquals($longpref, format_flextiles::get_long_preference('name'));
         $preferences = get_user_preferences();
         $this->assertArrayHasKey('name', $preferences);
         $this->assertArrayHasKey('name#1', $preferences);
         $this->assertArrayNotHasKey('name#2', $preferences);
 
         $verylongpref = random_string(1300 * 5 + 500);
-        format_flexsections::set_long_preference('name', $verylongpref);
-        $this->assertEquals($verylongpref, format_flexsections::get_long_preference('name'));
+        format_flextiles::set_long_preference('name', $verylongpref);
+        $this->assertEquals($verylongpref, format_flextiles::get_long_preference('name'));
         $preferences = get_user_preferences();
         $this->assertArrayHasKey('name', $preferences);
         $this->assertArrayHasKey('name#1', $preferences);
@@ -64,14 +64,14 @@ final class preferences_test extends \advanced_testcase {
         $this->assertArrayHasKey('name#5', $preferences);
         $this->assertArrayNotHasKey('name#6', $preferences);
 
-        format_flexsections::set_long_preference('name', 'value again');
-        $this->assertEquals('value again', format_flexsections::get_long_preference('name'));
+        format_flextiles::set_long_preference('name', 'value again');
+        $this->assertEquals('value again', format_flextiles::get_long_preference('name'));
         $preferences = get_user_preferences();
         $this->assertArrayHasKey('name', $preferences);
         $this->assertArrayNotHasKey('name#1', $preferences);
 
-        format_flexsections::set_long_preference('name', null);
-        $this->assertEquals('', format_flexsections::get_long_preference('name'));
+        format_flextiles::set_long_preference('name', null);
+        $this->assertEquals('', format_flextiles::get_long_preference('name'));
         $preferences = get_user_preferences();
         $this->assertArrayNotHasKey('name', $preferences);
     }

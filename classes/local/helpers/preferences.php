@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\local\helpers;
+namespace format_flextiles\local\helpers;
 
 use cache;
 use core_text;
@@ -22,7 +22,7 @@ use core_text;
 /**
  * Helps to store and retrieve large user preferences
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -17,16 +17,16 @@
 /**
  * Version details.
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026041700;             // The current plugin version (Date: YYYYMMDDXX).
+$plugin->version   = 2026060800;             // The current plugin version (Date: YYYYMMDDXX).
 $plugin->requires  = 2025041400.00;          // Requires Moodle 5.0 or above.
 $plugin->release   = "5.0.3";
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->component = 'format_flexsections';  // Full name of the plugin (used for diagnostics).
+$plugin->component = 'format_flextiles';  // Full name of the plugin (used for diagnostics).
 $plugin->supported = [500, 502];

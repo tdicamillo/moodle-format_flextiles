@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_flexsections/local/courseindex/courseindex
+    @template format_flextiles/local/courseindex/courseindex
 
     Displays the course index.
 
@@ -101,11 +101,11 @@
 }}
 <div id="{{uniqid}}-course-index" class="courseindex {{#editmode}} editing {{/editmode}}" role="tree">
     {{#sections}}
-    {{> format_flexsections/local/courseindex/section }}
+    {{> format_flextiles/local/courseindex/section }}
     {{/sections}}
 </div>
 {{#js}}
-require(['format_flexsections/local/courseindex/courseindex'], function(component) {
+require(['format_flextiles/local/courseindex/courseindex'], function(component) {
     component.init('{{uniqid}}-course-index');
 });
 {{/js}}

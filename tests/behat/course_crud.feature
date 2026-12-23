@@ -1,4 +1,4 @@
-@format @format_flexsections @javascript
+@format @format_flextiles @javascript
 Feature: Creating, updating and deleting courses in flexsections format
   In order to use flexsections format
   As a teacher

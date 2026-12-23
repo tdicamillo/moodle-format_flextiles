@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections;
+namespace format_flextiles;
 
 use context_course;
 use core_external;
@@ -26,12 +26,12 @@ use testable_course_edit_form;
 /**
  * Flexible sections course format related unit tests.
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @copyright  2022 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \format_flexsections
+ * @covers     \format_flextiles
  */
-final class format_flexsections_test extends \advanced_testcase {
+final class format_flextiles_test extends \advanced_testcase {
     /**
      * Shared setup for the testcase.
      */
@@ -42,7 +42,7 @@ final class format_flexsections_test extends \advanced_testcase {
     }
 
     /**
-     * Tests for format_flexsections::get_section_name method with default section names.
+     * Tests for format_flextiles::get_section_name method with default section names.
      */
     public function test_get_section_name(): void {
         global $DB;
@@ -68,7 +68,7 @@ final class format_flexsections_test extends \advanced_testcase {
     }
 
     /**
-     * Tests for format_flexsections::get_section_name method with modified section names.
+     * Tests for format_flextiles::get_section_name method with modified section names.
      *
      * @return void
      */
@@ -104,7 +104,7 @@ final class format_flexsections_test extends \advanced_testcase {
     }
 
     /**
-     * Tests for format_flexsections::get_default_section_name.
+     * Tests for format_flextiles::get_default_section_name.
      *
      * @return void
      */
@@ -127,10 +127,10 @@ final class format_flexsections_test extends \advanced_testcase {
         $courseformat = course_get_format($course);
         foreach ($coursesections as $section) {
             if ($section->section == 0) {
-                $sectionname = get_string('section0name', 'format_flexsections');
+                $sectionname = get_string('section0name', 'format_flextiles');
                 $this->assertEquals($sectionname, $courseformat->get_default_section_name($section));
             } else {
-                $sectionname = get_string('sectionname', 'format_flexsections') . ' ' . $section->section;
+                $sectionname = get_string('sectionname', 'format_flextiles') . ' ' . $section->section;
                 $this->assertEquals($sectionname, $courseformat->get_default_section_name($section));
             }
         }
@@ -156,7 +156,7 @@ final class format_flexsections_test extends \advanced_testcase {
 
         // Call webservice without necessary permissions.
         try {
-            core_external::update_inplace_editable('format_flexsections', 'sectionname', $section->id, 'New section name');
+            core_external::update_inplace_editable('format_flextiles', 'sectionname', $section->id, 'New section name');
             $this->fail('Exception expected');
         } catch (moodle_exception $e) {
             $this->assertEquals(
@@ -169,7 +169,7 @@ final class format_flexsections_test extends \advanced_testcase {
         $teacherrole = $DB->get_record('role', ['shortname' => 'editingteacher']);
         $this->getDataGenerator()->enrol_user($user->id, $course->id, $teacherrole->id);
 
-        $res = core_external::update_inplace_editable('format_flexsections', 'sectionname', $section->id, 'New section name');
+        $res = core_external::update_inplace_editable('format_flextiles', 'sectionname', $section->id, 'New section name');
         $res = external_api::clean_returnvalue(core_external::update_inplace_editable_returns(), $res);
         $this->assertEquals('New section name', $res['value']);
         $this->assertEquals('New section name', $DB->get_field('course_sections', 'name', ['id' => $section->id]));
@@ -195,9 +195,9 @@ final class format_flexsections_test extends \advanced_testcase {
 
         $section = $DB->get_record('course_sections', ['course' => $course->id, 'section' => 2]);
 
-        // Call callback format_flexsections_inplace_editable() directly.
+        // Call callback format_flextiles_inplace_editable() directly.
         $tmpl = component_callback(
-            'format_flexsections',
+            'format_flextiles',
             'inplace_editable',
             ['sectionname', $section->id, 'Rename me again']
         );
@@ -268,7 +268,7 @@ final class format_flexsections_test extends \advanced_testcase {
         course_create_sections_if_missing($course1, [0, 1]);
 
         $data = (object)['id' => $course1->id];
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course1);
         $format->update_course_format_options($data);
 
@@ -280,7 +280,7 @@ final class format_flexsections_test extends \advanced_testcase {
     /**
      * Test get_view_url() with null section when section number is set.
      *
-     * Regression test for https://github.com/marinaglancy/moodle-format_flexsections/issues/109
+     * Regression test for https://github.com/marinaglancy/moodle-format_flextiles/issues/109
      * When viewing a single section page and get_view_url is called with null,
      * it should not produce a warning about reading property on null.
      *
@@ -293,7 +293,7 @@ final class format_flexsections_test extends \advanced_testcase {
         $course = $generator->create_course(['format' => 'flexsections']);
         course_create_sections_if_missing($course, [0, 1]);
 
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course);
 
         // Simulate being on a single section page by setting the section number.
@@ -309,7 +309,7 @@ final class format_flexsections_test extends \advanced_testcase {
     }
 
     /**
-     * Tests for format_flexsections::delete_section_with_children.
+     * Tests for format_flextiles::delete_section_with_children.
      */
     public function test_delete_section_with_children(): void {
         global $DB;
@@ -352,7 +352,7 @@ final class format_flexsections_test extends \advanced_testcase {
     /**
      * Test that hiding a section via stateactions also hides subsections recursively.
      *
-     * Regression test for https://github.com/marinaglancy/moodle-format_flexsections/issues/107
+     * Regression test for https://github.com/marinaglancy/moodle-format_flextiles/issues/107
      * When a section containing subsections is hidden using the AJAX action (section_hide),
      * activities in subsections must also become hidden from students.
      */
@@ -370,7 +370,7 @@ final class format_flexsections_test extends \advanced_testcase {
         $generator->enrol_user($user->id, $course->id, $teacherrole->id);
         $this->setUser($user);
 
-        /** @var \format_flexsections $format */
+        /** @var \format_flextiles $format */
         $format = course_get_format($course);
 
         // Create subsection under section 1, and sub-subsection under that.

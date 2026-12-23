@@ -17,12 +17,12 @@
 /**
  * Behat plugin generator
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @category   test
  * @copyright  2023 Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class behat_format_flexsections_generator extends behat_generator_base {
+class behat_format_flextiles_generator extends behat_generator_base {
     /**
      * Get a list of the entities that can be created for this component.
      *

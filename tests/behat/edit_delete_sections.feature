@@ -1,4 +1,4 @@
-@format @format_flexsections @javascript
+@format @format_flextiles @javascript
 Feature: Sections can be edited and deleted in flexsections format
   In order to rearrange my course contents
   As a teacher

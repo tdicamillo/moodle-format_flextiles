@@ -1,5 +1,5 @@
-@format @format_flexsections @javascript
-Feature: Use the activity chooser to insert activities anywhere in a section in format_flexsections
+@format @format_flextiles @javascript
+Feature: Use the activity chooser to insert activities anywhere in a section in format_flextiles
   In order to add activities to a course
   As a teacher
   I should be able to add an activity anywhere in a section.

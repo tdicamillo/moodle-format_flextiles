@@ -37,7 +37,7 @@ All notable changes to this project will be documented in this file.
 - Section 'Permalink' contain section ids rather than section numbers (persistent after
   moving sections around)
 - (4.4+) Removed the 'View' item from the course section edit menu added by core, it conflicts the
-  functionality of the format_flexsections plugin "Display as a link".
+  functionality of the format_flextiles plugin "Display as a link".
 - (4.5+) Do not display a link to add subsection (mod_subsection) as it is confusing with the
   flexible sections subsections.
 - (4.5+) If the subsections (mod_subsection) already exist in the course (i.e. they were added
@@ -47,7 +47,7 @@ All notable changes to this project will be documented in this file.
 
 ## [4.1.3] - 2024-12-08
 ### Fixed
-- Fixed exception: Call to undefined function format_flexsections_add_back_link_to_cm #99, #101
+- Fixed exception: Call to undefined function format_flextiles_add_back_link_to_cm #99, #101
 
 ## [4.1.2] - 2024-10-06
 ### Fixed
@@ -83,7 +83,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - When scrolling the page, the course index now correctly highlights subsections.
   Thanks to [luttje](https://github.com/luttje) for the patch submitted in
-  https://github.com/marinaglancy/moodle-format_flexsections/issues/47 .
+  https://github.com/marinaglancy/moodle-format_flextiles/issues/47 .
 - Fixed unexpected scrolling when expanding a section in accordion mode.
 ### Added
 - Course level settings for 'accordion' effect, 'Back to...' link and how to
@@ -120,13 +120,13 @@ Release contributor: **Hogeschool Inholland, the Netherlands**.
   layout.
 ### Fixed
 - Fixed a bug causing section not to be moved to the correct location in some cases.
-  See https://github.com/marinaglancy/moodle-format_flexsections/issues/37
+  See https://github.com/marinaglancy/moodle-format_flextiles/issues/37
 - Trigger event when section is deleted
 
 ## [4.0.2] - 2023-04-17
 ### Changed
 - Course index always shows all sections and activities regardless of the current page. More details
-  https://github.com/marinaglancy/moodle-format_flexsections/issues/39
+  https://github.com/marinaglancy/moodle-format_flextiles/issues/39
 - Added automated tests on Moodle 4.1
 
 ## [4.0.1] - 2022-06-19

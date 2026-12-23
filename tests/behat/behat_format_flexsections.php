@@ -19,14 +19,14 @@
 require_once(__DIR__ . '/../../../../../lib/behat/behat_base.php');
 
 /**
- * Behat steps in plugin format_flexsections
+ * Behat steps in plugin format_flextiles
  *
- * @package    format_flexsections
+ * @package    format_flextiles
  * @category   test
  * @copyright  Marina Glancy
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class behat_format_flexsections extends behat_base {
+class behat_format_flextiles extends behat_base {
     /**
      * Opens the activity chooser and opens the activity/resource link form page. Sections 0 and 1 are also allowed on frontpage.
      *

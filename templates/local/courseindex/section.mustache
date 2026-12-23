@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template format_flexsections/local/courseindex/section
+    @template format_flextiles/local/courseindex/section
 
     Displays a course index section entry.
 
@@ -125,7 +125,7 @@
         {{/hidecmsinindex}}
         <div class="courseindex-sectioncontent-children ms-2" data-for="subsectionlist" data-parent="{{id}}" role="tree">
             {{#children}}
-                {{> format_flexsections/local/courseindex/section }}
+                {{> format_flextiles/local/courseindex/section }}
             {{/children}}
         </div>
     </div>
@@ -136,7 +136,7 @@
 {{/testingonly-make-mustache-lint-happy}}
 
 {{#js}}
-require(['format_flexsections/local/courseindex/section'], function(component) {
+require(['format_flextiles/local/courseindex/section'], function(component) {
     component.init('{{uniqid}}-course-index-section-{{id}}');
 });
 {{/js}}

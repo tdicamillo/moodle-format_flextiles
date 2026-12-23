@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace format_flexsections\output;
+namespace format_flextiles\output;
 
 use action_link;
 use core_courseformat\base as course_format;
 use core_courseformat\output\section_renderer;
-use format_flexsections_edit_control;
+use format_flextiles_edit_control;
 use html_writer;
 use moodle_page;
 use pix_icon;
@@ -29,7 +29,7 @@ use stdClass;
 /**
  * Basic renderer for Flexsections format.
  *
- * @package   format_flexsections
+ * @package   format_flextiles
  * @copyright 2022 Marina Glancy
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -43,7 +43,7 @@ class renderer extends section_renderer {
     public function __construct(moodle_page $page, $target) {
         parent::__construct($page, $target);
 
-        // Since format_flexsections_renderer::section_edit_control_items() only displays the 'Highlight' control
+        // Since format_flextiles_renderer::section_edit_control_items() only displays the 'Highlight' control
         // when editing mode is on we need to be sure that the link 'Turn editing mode on' is available for a user
         // who does not have any other managing capability.
         $page->set_other_editing_capability('moodle/course:setcurrentsection');
@@ -85,7 +85,7 @@ class renderer extends section_renderer {
     public function course_index_drawer(course_format $format): ?string {
         if ($format->uses_course_index()) {
             include_course_editor($format);
-            return $this->render_from_template('format_flexsections/local/courseindex/drawer', []);
+            return $this->render_from_template('format_flextiles/local/courseindex/drawer', []);
         }
         return '';
     }

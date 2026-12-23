@@ -1,4 +1,4 @@
-@format @format_flexsections @javascript
+@format @format_flextiles @javascript
 Feature: Course module indentation in Flexsections course format
   In order to reset indentation in course modules
   As a admin
